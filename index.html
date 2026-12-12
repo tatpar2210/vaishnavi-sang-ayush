@@ -316,7 +316,8 @@ const CH = {
 };
 const G0 = [0, 0, 1, 0];
 let X = 0, tX = 0, vel = 0, spd = 0, auto = null, dirU = 1, time = 0, idle = 0, W = 1, H = 1, DPR = 1, r = 1, contain = false, drag = null, revealed = false, vcam = null, ocam = null;
-const load = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u; });
+const VQ = /\.vercel\.app$/.test(location.hostname) ? '?v=1' : '';      // on the hosted site every picture's address carries a version, and the host lets browsers keep versioned pictures for good (vercel.json). RAISE THE NUMBER whenever any picture file changes.
+const load = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u + VQ; });
 const SIMG = [], SPR = {}, FR = {}; for (const k in CH) FR[k] = CH[k].seq.map((n) => new Array(n).fill(null));
 const frameName = (ck, i, k) => CH[ck].dir + CH[ck].p[i] + String(k).padStart(2, '0') + '.webp';
 async function loadSeq(ck, i) {          // six at a time, in playing order
@@ -527,7 +528,7 @@ function draw() {
   const o = compose(X); if (!o.A) return;
   vcam = o.A.ver ? cam(o.A.c) : o.B.ver ? cam(o.B.c) : null;
   ocam = o.A.over ? { c: cam(o.A.c), a: o.B.over ? 1 : 1 - o.m } : o.B.over ? { c: cam(o.B.c), a: o.m } : null;
-  if (!gl) { const u = (o.m > .5 ? o.B : o.A).url; if (draw.fb !== u) { draw.fb = u; $('#fb').style.backgroundImage = `url(${u})`; } return; }
+  if (!gl) { const u = (o.m > .5 ? o.B : o.A).url; if (draw.fb !== u) { draw.fb = u; $('#fb').style.backgroundImage = `url(${u}${VQ})`; } return; }
   const main = o.m > .5 ? o.B : o.A;
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, o.A.t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, o.B.t); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, o.A.w || o.A.bg || o.A.t); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, o.B.w || o.B.bg || o.B.t); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, o.A.mm || o.A.t); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, o.B.mm || o.B.t); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, o.A.bg || o.A.t); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, o.B.bg || o.B.t);
   gl.uniform3fv(U.cA, cam(o.A.c)); gl.uniform3fv(U.cB, cam(o.B.c)); gl.uniform4fv(U.gA, o.A.g); gl.uniform4fv(U.gB, o.B.g); gl.uniform2f(U.ex, o.A.e, o.B.e); gl.uniform2f(U.nt, o.A.n, o.B.n); gl.uniform2fv(U.ctr, o.ctr); gl.uniform3fv(U.gc, o.gc);
