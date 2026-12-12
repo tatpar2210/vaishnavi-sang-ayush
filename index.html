@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Vaishnavi & Ayush, wedding invitation</title>
+<meta name="claude:search" content="The animated wedding invitation of Vaishnavi and Ayush, 15 and 16 February 2027, Bhopal, in one evening sandalwood look. It opens by itself: down out of golden clouds over a cream sandstone palace in a lake, over the parked cars, to the carved main doors. Scrolling walks the guest in: a scratch card with the welcome, date and countdown, a veranda of three arches, the Haldi, the Sangeet, the walk to the mandap, seven unbroken rounds of the fire, the Vidaai at night with the wedding car, and the couple's namaste with the event details.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* plan: one evening, one palette. The pictures carry the page edge to edge in sandalwood, honey and warm gold; every scene is graded to that, inside and outside the palace.
+   The scroll is the walk. Type sits low and centred in thick marigold gold on a henna-brown wash that is only there while words are:
+   Rozha One for Hindi, Bodoni Moda bold for English, Schibsted Grotesk for details. The welcome is a sandalwood card under gold foil that the visitor scratches away. */
+:root{--genda:#ffcf3a;--chandni:#fff6e4;--mehndi:#2b0f0a;--chandan:#f7e6c8;--sindoor:#6b1d14}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--mehndi);color:var(--chandni);overscroll-behavior:none;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+body{font-family:"Schibsted Grotesk",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--genda);outline-offset:3px}
+#gl,#fx,#fb{position:fixed;inset:0;width:100%;height:100%;display:block}
+#fb{display:none;background:var(--mehndi) center/cover no-repeat}
+body.nogl #fb{display:block}
+body.nogl #gl{display:none}
+#fx{pointer-events:none;z-index:2}
+.scrim{position:fixed;left:0;right:0;bottom:0;height:calc(64% - 24% * var(--low,0));z-index:3;background:linear-gradient(to top,rgba(43,15,10,.92),rgba(43,15,10,.66) 38%,rgba(43,15,10,.22) 74%,rgba(43,15,10,0));pointer-events:none;opacity:0}
+.shade{position:fixed;left:0;right:0;top:0;height:110px;z-index:3;background:linear-gradient(to bottom,rgba(43,15,10,.42),rgba(43,15,10,0));pointer-events:none}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:15px 18px;z-index:7;pointer-events:none}
+.mark{font:700 22px/1 "Bodoni Moda",serif;text-shadow:0 1px 10px rgba(43,15,10,.6)}
+/* the words: script sets each word's and letter's rise and fade from where the walk has got to */
+#copy{position:fixed;left:50%;transform:translateX(-50%);width:min(100% - 24px,680px);bottom:100px;z-index:5;pointer-events:none;text-align:center}
+.panel{position:absolute;left:0;right:0;bottom:0;visibility:hidden}
+.hi{font:400 clamp(44px,13.4vw,96px)/1.14 "Rozha One",serif;color:var(--genda);text-shadow:0 2px 0 #b9800c,0 10px 28px rgba(30,8,0,.6)}
+.hi.big{font-size:clamp(88px,30vw,210px);line-height:1.02}
+.hi.huge{font-size:clamp(100px,35vw,240px);line-height:1}
+.hi.sub{font-size:clamp(32px,9.6vw,70px);line-height:1.1;margin-top:.02em}
+.hi.mid{font-size:clamp(38px,11vw,80px)}
+.w{display:inline-block;position:relative;will-change:transform,opacity}
+.w::after{content:attr(data-t);position:absolute;left:0;top:0;white-space:nowrap;text-shadow:none;color:transparent;background:linear-gradient(105deg,rgba(255,255,255,0) 37%,rgba(255,248,214,.62) 50%,rgba(255,255,255,0) 63%) no-repeat;background-size:300% 100%;background-position:var(--sh,150%) 0;-webkit-background-clip:text;background-clip:text;pointer-events:none}
+.en{font:700 clamp(21px,5.9vw,33px)/1.16 "Bodoni Moda",serif;margin:14px auto 0;max-width:17ch;text-shadow:0 2px 16px rgba(43,15,10,.95)}
+.en.names{font-size:clamp(30px,8.4vw,50px);max-width:none;margin-top:8px}
+.en.narrow{max-width:13ch}
+.en.wide{max-width:none;font-size:clamp(18px,5vw,30px)}
+.en .wd{display:inline-block;white-space:nowrap}
+.en .c{display:inline-block;will-change:transform,opacity}
+.meta{margin-top:14px;font-size:15px;font-weight:600;line-height:1.5;text-shadow:0 1px 10px rgba(43,15,10,.95)}
+.meta b{font-weight:600;color:var(--genda)}
+.act{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:600;color:var(--genda);text-shadow:0 1px 10px rgba(43,15,10,.95)}
+.act i{flex:none;width:9px;height:9px;border-radius:50%;background:currentColor;animation:ping 1.7s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,207,58,.7)}100%{box-shadow:0 0 0 13px rgba(255,207,58,0)}}
+/* the welcome: a sandalwood card under gold foil, between the two welcomers */
+#welcome{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:min(100% - 44px,340px);z-index:6;opacity:0;visibility:hidden;text-align:center}
+#welcome .lead{display:inline-block;margin-bottom:12px;padding:7px 14px 8px;border-radius:999px;background:rgba(43,15,10,.74);font-size:14px;font-weight:600;color:var(--chandni)}
+.card{position:relative;border-radius:20px;background:var(--chandan);color:var(--sindoor);padding:20px 16px 18px;box-shadow:0 18px 44px rgba(30,8,0,.5),inset 0 0 0 1px #d9a742,inset 0 0 0 5px var(--chandan),inset 0 0 0 6px rgba(217,167,66,.55);overflow:hidden}
+.card.nudge{animation:nudge .5s}
+@keyframes nudge{20%{transform:translateX(-7px)}50%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+.card .wh{font:400 44px/1.1 "Rozha One",serif;color:#b5651d}
+.card .wl{margin-top:6px;font-size:13px;font-weight:500}
+.card .wn{margin-top:2px;font:700 27px/1.15 "Bodoni Moda",serif}
+.card .wd8{margin-top:10px;font-size:15px;font-weight:600}
+.cd{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cd span{display:block;padding:8px 0 7px;border-radius:10px;background:rgba(107,29,20,.08);font-size:11px;font-weight:500}
+.cd b{display:block;font:700 24px/1 "Bodoni Moda",serif;font-variant-numeric:tabular-nums;margin-bottom:3px}
+#foil{position:absolute;inset:0;width:100%;height:100%;border-radius:20px;touch-action:none;cursor:grab;transition:opacity .7s}
+#foil.gone{opacity:0;pointer-events:none}
+#revealBtn{margin-top:12px;padding:8px 16px 9px;border-radius:999px;background:rgba(43,15,10,.74);font-size:13px;font-weight:600;color:var(--genda);text-decoration:underline;text-underline-offset:3px}
+#welcome.done #revealBtn{display:none}
+#welcome .go{display:none;margin:12px auto 0;width:max-content;max-width:100%;padding:8px 16px 9px;border-radius:999px;background:rgba(43,15,10,.74);text-shadow:none}
+#welcome.done .go{display:flex}
+/* the three arches of the veranda: names that sit on the picture and move with it */
+#arches{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;visibility:hidden}
+.arch{position:absolute;left:0;top:0;transform:translate(-50%,-50%);padding:6px 12px 7px;border-radius:14px;background:rgba(43,15,10,.72);box-shadow:inset 0 0 0 1px rgba(255,207,58,.5);text-align:center;white-space:nowrap}
+.arch b{display:block;font:400 clamp(19px,5.6vw,30px)/1.15 "Rozha One",serif;color:var(--genda)}
+.arch small{display:block;font-size:11px;font-weight:600}
+#rounds{position:fixed;top:54px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:9px;padding:8px 13px;border-radius:999px;background:rgba(43,15,10,.62);opacity:0;visibility:hidden;pointer-events:none}
+#rounds i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,207,58,.8);transition:background .4s,box-shadow .4s,transform .4s}
+#rounds i.on{background:var(--genda);box-shadow:0 0 10px 2px rgba(255,190,60,.8);transform:scale(1.14)}
+.sign{margin-top:12px;font:700 17px/1.25 "Bodoni Moda",serif;color:var(--genda);text-shadow:0 1px 10px rgba(43,15,10,.95)}
+#bar{position:fixed;left:18px;right:86px;bottom:44px;height:2px;border-radius:2px;background:rgba(255,246,228,.3);z-index:7}
+#bar i{position:absolute;left:0;top:0;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,#f2a20c,#ffdc55);box-shadow:0 0 12px rgba(255,200,60,.8)}
+#next{position:fixed;right:16px;bottom:20px;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--genda);color:var(--genda);display:grid;place-items:center;z-index:8;background:rgba(43,15,10,.5);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#next svg{width:20px;height:20px}
+#next.again{transform:rotate(180deg)}
+#next:active{transform:scale(.92)}
+#wait{position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translate(-50%,8px);z-index:8;margin:0;padding:8px 16px;border-radius:999px;background:rgba(43,15,10,.66);color:var(--chandni);font:500 13px/1.3 "Schibsted Grotesk",sans-serif;white-space:nowrap;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none}
+body.waiting #wait{opacity:1;transform:translate(-50%,0)}
+#loader{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--mehndi);transition:opacity .8s,visibility 0s .8s}
+body.ready #loader{opacity:0;visibility:hidden}
+#loader p{font:400 44px/1.2 "Rozha One",serif;color:var(--genda);text-align:center}
+#loader small{display:block;margin-top:10px;font:500 13px/1.4 "Schibsted Grotesk",sans-serif;color:var(--chandni);opacity:.8}
+/* wide screens: the picture stands in the middle at full height and the words take the left side */
+@media (min-aspect-ratio:5/6){
+  .scrim{height:100%;right:auto;width:44%;background:linear-gradient(to right,rgba(43,15,10,.9),rgba(43,15,10,.5) 62%,rgba(43,15,10,0))}
+  #copy{left:4vw;transform:none;width:30vw;bottom:16vh;text-align:left}
+  .hi{font-size:clamp(30px,3.9vw,64px)}
+  .hi.big{font-size:clamp(60px,8.4vw,150px)}
+  .hi.huge{font-size:clamp(70px,10vw,180px)}
+  .hi.sub{font-size:clamp(22px,2.8vw,46px)}
+  .hi.mid{font-size:clamp(26px,3.3vw,54px)}
+  .en{font-size:clamp(18px,1.9vw,30px);margin-left:0}
+  .en.names{font-size:clamp(22px,2.8vw,44px)}
+  .en.wide{font-size:clamp(18px,1.9vw,30px)}
+  .act{justify-content:flex-start}
+  #welcome{bottom:12vh}
+  #welcome .act{justify-content:center}
+  .arch b{font-size:clamp(17px,2.1vw,30px)}
+  #bar{left:4vw;right:auto;width:27vw;bottom:9vh}
+  #next{right:4vw;bottom:8vh}
+  .top{padding:22px 4vw}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="fb" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="shade"></div>
+<div class="scrim"></div>
+<header class="top"><span class="mark">V &amp; A</span></header>
+
+<main id="copy">
+  <!-- data-in and data-out: where on the walk the words arrive and leave -->
+  <section class="panel" data-in="0.207,0.362" data-out="0.828,0.972">
+    <h1 class="hi" lang="hi"><span class="w">शुभ</span> <span class="w">विवाह</span></h1>
+    <p class="en names">Vaishnavi &amp; Ayush</p>
+  </section>
+  <section class="panel" data-in="1.138,1.293" data-out="1.614,1.759">
+    <p class="hi" lang="hi"><span class="w">सब</span> <span class="w">पहुँच</span> <span class="w">गए,</span><br><span class="w">बस</span> <span class="w">आप</span> <span class="w">बाकी</span> <span class="w">हैं</span></p>
+    <p class="en">Everyone's here. We're only waiting for you.</p>
+  </section>
+  <section class="panel" data-in="2.007,2.162" data-out="2.44,2.58">
+    <p class="hi big" lang="hi"><span class="w">पधारिए</span></p>
+    <p class="en narrow">You're invited to walk in.</p>
+    <p class="act"><i></i>Swipe up to open the doors</p>
+  </section>
+  <section class="panel" data-in="3.86,4.06" data-out="4.34,4.5">
+    <p class="hi mid" lang="hi"><span class="w">तीन</span> <span class="w">मेहराब,</span><br><span class="w">तीन</span> <span class="w">उत्सव</span></p>
+    <p class="en">Three arches, three celebrations.</p>
+    <p class="act"><i></i>Keep scrolling to step into the Haldi</p>
+  </section>
+  <!-- the Haldi: four moments, one scroll-screen each, from 5.2 -->
+  <section class="panel" data-at="5.2">
+    <p class="hi huge" lang="hi"><span class="w">हल्दी</span></p>
+    <p class="en">Come in yellow. Leave more yellow.</p>
+    <p class="meta"><b>Monday, 15 February 2027</b>, 11 AM onwards<br>Rooftop Twilight</p>
+    <p class="act"><i></i>Scroll slowly. The haldi moves with you.</p>
+  </section>
+  <section class="panel" data-at="6.2">
+    <p class="hi" lang="hi"><span class="w">फिर</span> <span class="w">फूलों</span> <span class="w">की</span><br><span class="w">बरसात</span></p>
+    <p class="en">Then it rains marigolds.</p>
+  </section>
+  <section class="panel" data-at="7.2">
+    <p class="hi" lang="hi"><span class="w">और</span> <span class="w">फिर…</span><br><span class="w">पूरी</span> <span class="w">बाल्टी</span></p>
+    <p class="en">And then the whole bucket.</p>
+  </section>
+  <section class="panel" data-at="8.2" data-leave="9.05,9.24">
+    <p class="hi" lang="hi"><span class="w">पीला</span> <span class="w">रंग,</span><br><span class="w">पहला</span> <span class="w">आशीर्वाद</span></p>
+    <p class="en">Yellow is the first blessing.</p>
+    <p class="act"><i></i>Keep scrolling for the Sangeet</p>
+  </section>
+  <!-- the Sangeet: four moments from 9.6 -->
+  <section class="panel" data-at="9.6">
+    <p class="hi big" lang="hi"><span class="w">संगीत</span></p>
+    <p class="hi sub" lang="hi"><span class="w">एवं</span> <span class="w">सगाई</span></p>
+    <p class="en">Rings first. Then the dance floor decides.</p>
+    <p class="meta"><b>Monday, 15 February 2027</b>, 7:30 PM onwards<br>TOPAZ, 2nd floor</p>
+  </section>
+  <section class="panel" data-at="10.6">
+    <p class="hi" lang="hi"><span class="w">पहले</span> <span class="w">ढोलक,</span><br><span class="w">दादी</span> <span class="w">के</span> <span class="w">गीत</span></p>
+    <p class="en">First the dholak, and Dadi's songs.</p>
+  </section>
+  <section class="panel" data-at="11.6">
+    <p class="hi" lang="hi"><span class="w">अब</span> <span class="w">इनकी</span><br><span class="w">बारी</span></p>
+    <p class="en">Now it's their turn.</p>
+  </section>
+  <section class="panel" data-at="12.6" data-leave="13.5,13.7">
+    <p class="hi" lang="hi"><span class="w">आज</span> <span class="w">रात,</span><br><span class="w">सब</span> <span class="w">नाचेंगे</span></p>
+    <p class="en">Tonight, everybody dances.</p>
+    <p class="meta"><b>Monday, 15 February 2027</b>, 7:30 PM onwards<br>TOPAZ, 2nd floor</p>
+  </section>
+  <!-- the Phere: the carpet, the mandap, seven rounds in one unbroken walk (he leads the first four, she leads the last three), the blessing. data-low keeps the words low so the fire stays in view -->
+  <section class="panel" data-in="14.04,14.2" data-out="14.54,14.69">
+    <p class="hi" lang="hi"><span class="w">अब</span> <span class="w">फेरों</span><br><span class="w">की</span> <span class="w">बारी</span></p>
+    <p class="en">Now, to the mandap.</p>
+    <p class="meta"><b>Tuesday, 16 February 2027</b>, 11 AM onwards<br>TULIP, Ground floor</p>
+    <p class="act"><i></i>Keep scrolling to walk down the carpet</p>
+  </section>
+  <section class="panel" data-in="15.04,15.2" data-out="15.54,15.69" data-low="1">
+    <p class="hi mid" lang="hi"><span class="w">अग्नि</span> <span class="w">साक्षी</span> <span class="w">है</span></p>
+    <p class="en wide">With the fire as our witness.</p>
+    <p class="act"><i></i>Seven rounds follow. Keep scrolling.</p>
+  </section>
+  <section class="panel" data-in="15.74,15.9" data-out="16.64,16.79" data-low="1">
+    <p class="hi mid" lang="hi"><span class="w">पहला</span> <span class="w">फेरा</span></p>
+    <p class="en wide">For food on our table, always.</p>
+    <p class="meta"><b>Round 1 of 7</b>, Ayush leads</p>
+  </section>
+  <section class="panel" data-in="16.84,17" data-out="17.74,17.89" data-low="1">
+    <p class="hi mid" lang="hi"><span class="w">दूसरा</span> <span class="w">फेरा</span></p>
+    <p class="en wide">For strength, in body and heart.</p>
+    <p class="meta"><b>Round 2 of 7</b>, Ayush leads</p>
+  </section>
+  <section class="panel" data-in="17.94,18.1" data-out="18.84,18.99" data-low="1">
+    <p class="hi mid" lang="hi"><span class="w">तीसरा</span> <span class="w">फेरा</span></p>
+    <p class="en wide">For prosperity, earned together.</p>
+    <p class="meta"><b>Round 3 of 7</b>, Ayush leads</p>
+  </section>
+  <section class="panel" data-in="19.04,19.2" data-out="19.94,20.09" data-low="1">
+    <p class="hi mid" lang="hi"><span class="w">चौथा</span> <span class="w">फेरा</span></p>
+    <p class="en wide">For joy, and our families’ love.</p>
+    <p class="meta"><b>Round 4 of 7</b>, Ayush leads</p>
+  </section>
+  <section class="panel" data-in="20.14,20.3" data-out="21.04,21.19" data-low="1">
+    <p class="hi mid" lang="hi"><span class="w">पाँचवाँ</span> <span class="w">फेरा</span></p>
+    <p class="en wide">For the family we will raise.</p>
+    <p class="meta"><b>Round 5 of 7</b>, now Vaishnavi leads</p>
+  </section>
+  <section class="panel" data-in="21.24,21.4" data-out="22.14,22.29" data-low="1">
+    <p class="hi mid" lang="hi"><span class="w">छठा</span> <span class="w">फेरा</span></p>
+    <p class="en wide">For health, in every season.</p>
+    <p class="meta"><b>Round 6 of 7</b>, Vaishnavi leads</p>
+  </section>
+  <section class="panel" data-in="22.34,22.5" data-out="23.24,23.39" data-low="1">
+    <p class="hi mid" lang="hi"><span class="w">सातवाँ</span> <span class="w">फेरा</span></p>
+    <p class="en wide">For friendship, for all of life.</p>
+    <p class="meta"><b>Round 7 of 7</b>, Vaishnavi leads</p>
+  </section>
+  <section class="panel" data-in="23.44,23.6" data-out="24.16,24.31">
+    <p class="hi mid" lang="hi"><span class="w">सात</span> <span class="w">फेरे,</span><br><span class="w">सात</span> <span class="w">वचन</span></p>
+    <p class="en wide">Seven rounds. Seven promises.</p>
+    <p class="meta"><b>Phere: Tuesday, 16 February 2027</b>, 11 AM onwards<br>TULIP, Ground floor</p>
+  </section>
+  <!-- the Vidaai: the wedding car at night, the rice rasam at the doorway, the goodbye at the car, the car driving away, the couple's namaste -->
+  <section class="panel" data-in="24.44,24.6" data-out="25.04,25.19" data-low="1">
+    <p class="hi" lang="hi"><span class="w">विदाई</span></p>
+    <p class="en wide">And then, the goodbye.</p>
+    <p class="act"><i></i>Keep scrolling</p>
+  </section>
+  <section class="panel" data-in="25.44,25.6" data-out="26.24,26.39" data-low="1">
+    <p class="hi mid" lang="hi"><span class="w">मुट्ठी</span> <span class="w">भर</span> <span class="w">चावल</span></p>
+    <p class="en wide">Rice, thrown back to bless her home.</p>
+    <p class="act"><i></i>Tap anywhere to throw a handful with her</p>
+  </section>
+  <section class="panel" data-in="26.74,26.9" data-out="27.54,27.69" data-low="1">
+    <p class="hi mid" lang="hi"><span class="w">खुश</span> <span class="w">रहना,</span> <span class="w">बिटिया</span></p>
+    <p class="en wide">Her brother gives the car its first push.</p>
+  </section>
+  <section class="panel" data-in="27.99,28.15" data-out="28.71,28.86" data-low="1">
+    <p class="hi mid" lang="hi"><span class="w">नए</span> <span class="w">घर</span> <span class="w">की</span> <span class="w">ओर</span></p>
+    <p class="en wide">Towards a new home.</p>
+  </section>
+  <section class="panel" data-in="29.19,29.35" data-out="99,99.15" data-hold="1">
+    <p class="hi mid" lang="hi"><span class="w">आपका</span> <span class="w">इंतज़ार</span><br><span class="w">रहेगा</span></p>
+    <p class="en wide">We’ll be waiting for you.</p>
+    <p class="meta"><b>15 &amp; 16 February 2027</b>, Bhopal</p>
+    <p class="meta">Reception: 16 February, 7:30 PM onwards, TULIP, Ground floor<br>Kindly be on time</p>
+    <p class="sign">With love,<br>Tiwari, Sharma &amp; Upadhyay Family</p>
+  </section>
+</main>
+
+<section id="welcome" aria-hidden="true">
+  <p class="lead" id="lead">Scratch the gold to open your welcome</p>
+  <div class="card" id="card">
+    <p class="wh" lang="hi">स्वागत है</p>
+    <p class="wl">Welcome to the wedding of</p>
+    <p class="wn">Vaishnavi &amp; Ayush</p>
+    <p class="wd8">15 &amp; 16 February 2027</p>
+    <div class="cd" aria-label="Time left until the first celebration">
+      <span><b id="cdD">0</b>days</span><span><b id="cdH">0</b>hours</span><span><b id="cdM">0</b>minutes</span><span><b id="cdS">0</b>seconds</span>
+    </div>
+    <canvas id="foil" aria-hidden="true"></canvas>
+  </div>
+  <button id="revealBtn" type="button">Or tap here to open it</button>
+  <p class="act go"><i></i>Now keep scrolling to step inside</p>
+</section>
+
+<div id="arches" aria-hidden="true">
+  <div class="arch" data-u="0.2" data-v="0.292"><b lang="hi">हल्दी</b><small>Haldi</small></div>
+  <div class="arch" data-u="0.5" data-v="0.292"><b lang="hi">संगीत</b><small>Sangeet</small></div>
+  <div class="arch" data-u="0.8" data-v="0.292"><b lang="hi">फेरे</b><small>Phere</small></div>
+</div>
+
+<div id="rounds" role="img" aria-label="Seven rounds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="bar"><i></i></div>
+<button id="next" type="button" aria-label="Skip to the doors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button>
+<p id="wait" role="status">Bringing the next scene…</p>
+<div id="loader"><p lang="hi">शुभ विवाह<small>Bringing the palace to you</small></p></div>
+<script>
+(() => {
+'use strict';
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], TEST = window.__TEST, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k, ss = (a, b, v) => { const k = clamp((v - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); }, out3 = (x) => 1 - Math.pow(1 - x, 3);
+const rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+// ------------------------------------------------------------ the walk. X is how far in the visitor is; one unit is one screen of scrolling.
+// 0 to FLY is the flight in (it plays by itself), then the doors, the welcome (WEL), the veranda (VER), the Haldi (HB to HE) and the Sangeet (SB to XMAX).
+const FXP = 361 / 720, FYP = 531 / 1280, RADP = 178, DSEP = .78;      // on the overhead picture: where the fire is, the radius the couple walk at (in its pixels), the angle between the two of them
+const IA = 9 / 16, UE = .84, KF = 2.4 / 11.6, FLY = 2.4, WEL = 3.2, VER = 4.2, HB = 5.2, HE = HB + 3 + UE, SB = 9.6, SE = SB + 3 + UE,
+  AIS = SE + .9, PB = AIS + 1, R1 = PB + .7, RL = 1.1, XF = R1 + 7 * RL, VB = XF + 1, VR = VB + 1, VG = VR + 1.3, VL = VG + 1.25, VN = VL + 1.2, XMAX = VN + .45;      // the Vidaai: the car, the rice rasam, the goodbye at the car, the car leaving, the namaste      // the carpet stop, the mandap, the first round, a round's length, the blessing
+const STOPS = [0, FLY, WEL, VER, HB, HB + 1, HB + 2, HB + 3, HE, SB, SB + 1, SB + 2, SB + 3, SE, AIS, PB, R1, R1 + RL, R1 + 2 * RL, R1 + 3 * RL, R1 + 4 * RL, R1 + 5 * RL, R1 + 6 * RL, XF, VB, VR, VG, VL, VN, XMAX];
+const STILL = ['k1.webp', 'k2.webp', 'k3.webp', 'd1.webp', 'v1.webp', 'm1.webp', 'm2.webp', 'm3.webp', 'n1.webp', 'n2.webp', 'n3.webp'];      // from the sky, over the cars, the doors, the welcomers, the veranda, the carpet to the mandap, the mandap from straight overhead, the blessing, the wedding car at night, the car driving away, the namaste
+// the two painted chapters. g is the evening grade that brings each one to the palace's sandalwood: warmth, dusk in the shadows, colour strength, and how far cool tones are pulled warm;
+// n is 1 for a scene painted at night, whose blues and greens are taken all the way to a rose dusk
+const CH = {
+  h: { dir: 'haldi/', p: 'abcd', seq: [25, 25, 25, 25], g: [.5, .45, .89, .9], e: .97, n: 0, mode: 1, gc: [.45, .333, .072], rain: [1.5, 2.5, 1, 4] },
+  s: { dir: 'sangeet/', p: 'abcd', seq: [25, 25, 25, 25], g: [.25, .2, .95, .6], e: 1, n: 0, mode: 2, gc: [.5, .29, .25], rain: [1.4, .9, 1.4, 4] },
+  // the Phere keeps only the mandap as film frames. The seven rounds are one overhead shot: a still of the mandap from straight above,
+  // with the two figures placed on it by the scroll, so they walk a true, unbroken circle around the fire
+  v: { dir: 'vid/', p: 'ab', seq: [28, 25], g: [0, 0, 1, 0], e: 1, n: 0 },      // the Vidaai's film frames: a the rice rasam at the doorway, b the goodbye at the car
+  // the pictures that used to stand still: each now has a short clip of its own (a the lake, b the parked cars, c the doors opening, d the welcomers, e the veranda, f the carpet, g the blessing, h the car, i the car leaving, j the namaste)
+  x: { dir: 'live/', p: 'abcdefghij', seq: [31, 31, 25, 16, 11, 25, 21, 11, 25, 21] },
+  p: { dir: 'phere/', p: 'a', seq: [25], g: [.12, .1, .97, .3], e: 1, n: 0, gc: [.8, .46, .13] },
+};
+const G0 = [0, 0, 1, 0];
+let X = 0, tX = 0, vel = 0, spd = 0, auto = null, time = 0, idle = 0, W = 1, H = 1, DPR = 1, r = 1, contain = false, drag = null, revealed = false, vcam = null, ocam = null;
+const load = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u; });
+const SIMG = [], SPR = {}, FR = {}; for (const k in CH) FR[k] = CH[k].seq.map((n) => new Array(n).fill(null));
+const frameName = (ck, i, k) => CH[ck].dir + CH[ck].p[i] + String(k).padStart(2, '0') + '.webp';
+async function loadSeq(ck, i) {          // six at a time, in playing order
+  let next = 0; const n = CH[ck].seq[i], run = async () => { while (next < n) { const k = next++; try { const im = await load(frameName(ck, i, k)); if (im.decode) { try { await im.decode(); } catch (e) {} } FR[ck][i][k] = im; if (k === 0 && gl) BLF[ck][i] = tex(blurOf(im)); } catch (e) { FR[ck][i][k] = false; } } };
+  await Promise.all([run(), run(), run(), run(), run(), run()]);
+}
+function frameAt(ck, i, k) { const a = FR[ck][i]; for (let j = k; j >= 0; j--) if (a[j]) return [i, j, a[j]]; for (let j = k + 1; j < a.length; j++) if (a[j]) return [i, j, a[j]]; return null; }
+
+// the flight in: zoom and the point looked at for each of the first three stills, t seconds in
+function shotAt(t) {
+  const a = ss(.5, 5.3, t), b1 = ss(4.3, 7.6, t), b2 = ss(7.0, 9.7, t), c = out3(ss(8.6, 11.3, t));
+  return [[Math.exp(lerp(0, Math.log(2.75), a)), .5, lerp(.5, .59, a)], [Math.exp(lerp(0, Math.log(1.22), b1) + lerp(0, Math.log(2.9), b2 * b2)), .5, lerp(.5, .385, ss(6.6, 9.4, t))], [lerp(1.34, 1, c), .5, lerp(.47, .5, c)]];
+}
+const fadeAt = (t) => [ss(4.2, 5.5, t), ss(8.5, 9.7, t)], cloudAt = (t) => 1 - ss(.15, 2.2, t);
+const zWalk = (u) => Math.exp(lerp(0, Math.log(2.3), ss(0, .9, u))), zEnter = (u) => Math.exp(lerp(0, Math.log(3.3), ss(0, .92, u)));
+const zAisle = (u) => Math.exp(lerp(0, Math.log(3.1), ss(0, .92, u)));
+const zrate = (f, u) => Math.abs(Math.log(f(u + .01)) - Math.log(f(u))) / .01;
+
+// ------------------------------------------------------------ drawing
+const cv = $('#gl'); let gl = null, prog = null, U = {}, stamp = 0; const TEX = [], BLS = [], BLF = { h: [], s: [], p: [], v: [], x: [] }, POOL = [];
+const VS = 'attribute vec2 p; varying vec2 s; void main(){ s=p*.5+.5; s.y=1.-s.y; gl_Position=vec4(p,0.,1.); }';
+const FS = `precision highp float; varying vec2 s;
+uniform sampler2D iA,iB,bA,vA,vB; uniform vec3 cA,cB,gc; uniform vec4 gA,gB; uniform vec2 ex,nt,ctr;
+uniform float mixv,r,contain,blur,cloud,time,mode,trT,tr,soft;
+float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y); }
+float fbm(vec2 p){ return n(p)*.55+n(p*2.1+7.)*.28+n(p*4.3+3.)*.17; }
+vec3 grade(vec3 c,vec4 g,float e,float nn){                // one evening for every scene: cool tones pulled to dusk, a sandalwood warmth, softer colour
+  float l = dot(c,vec3(.299,.587,.114));
+  float k = mix(clamp((c.b-c.r)*2.2,0.,1.),clamp(max(c.b-c.r,(c.g-c.r)*.8)*6.,0.,1.),nn)*g.w;
+  c = mix(c,mix(l*vec3(1.22,.95,.78)+vec3(.05,.022,.012),(l+.1*(1.-l))*vec3(1.34,.88,.8)+vec3(.1,.045,.04),nn),k);
+  l = dot(c,vec3(.299,.587,.114));
+  c = mix(vec3(l),c,g.z); c *= mix(vec3(1.),vec3(1.06,.97,.84),g.x);
+  c = mix(c,c*vec3(1.,.9,.78)+vec3(.035,.018,0.)*(1.-l),g.y);
+  return c*e;
+}
+vec3 scene(sampler2D img,sampler2D vimg,vec3 c,vec4 g,float e,float nn,vec2 off){
+  vec2 span = contain>.5 ? vec2(r,1.) : (r>1. ? vec2(1.,1./r) : vec2(r,1.));
+  vec2 uv = c.yz+(s-.5)*span/c.x+off; vec3 col;
+  if(blur<.002) col = texture2D(img,clamp(uv,0.,1.)).rgb;
+  else { col = vec3(0.); for(int i=0;i<6;i++){ float k = 1.-blur*float(i)/5.; col += texture2D(img,clamp(c.yz+(uv-c.yz)*k,0.,1.)).rgb; } col /= 6.; }      // a little streaking toward the point we are moving at
+  if(soft>.002) col = mix(col,texture2D(vimg,clamp(uv,0.,1.)).rgb*1.05,soft*.74);      // a change of scene melts through a soft veil of the picture's own light
+  col = grade(col,g,e,nn);
+  if(contain>.5){
+    vec3 bg = texture2D(bA,vec2(.5,.42)+(s-.5)*vec2(1.,1./r)*.82).rgb; bg = bg*.5+vec3(.07,.03,.02);
+    col = mix(bg,col,smoothstep(0.,.03,uv.x)*smoothstep(1.,.97,uv.x));
+  }
+  return col;
+}
+void main(){
+  float m = mixv, glow = 0.; vec2 off = vec2(0.);
+  if(mode>.5){                                            // the next picture arrives with a lit edge: poured from the top (haldi), opening like a spotlight (sangeet), or from the centre line out (the doors)
+    float nn;
+    if(mode<1.5) nn = fbm(s*vec2(2.6,4.4)+vec2(time*.03,-time*.05))*.7+s.y*.3;
+    else if(mode<2.5) nn = fbm(s*vec2(2.6,4.4)+vec2(time*.03,-time*.05))*.5+length((s-ctr)*vec2(1.,1.25))*.6;
+    else nn = abs(s.x-.5)*1.9+fbm(s*vec2(3.,9.))*.05;
+    float th = trT*1.4-.2; m = smoothstep(nn-.13,nn+.13,th); glow = exp(-pow((th-nn)/.11,2.))*tr*.62;
+    off = (vec2(n(s*9.+time),n(s*9.+31.-time))-.5)*glow*.014;
+  }
+  vec3 col = scene(iA,vA,cA,gA,ex.x,nt.x,off);
+  if(m>.002) col = mix(col,scene(iB,vB,cB,gB,ex.y,nt.y,off),m);
+  col += gc*glow+vec3(.105,.07,.032)*soft;
+  if(cloud>.002){                                         // the first seconds: out of sunlit cloud, which thins and slides past
+    vec2 q = (s-.5)*vec2(1.7,2.7)/(1.+(1.-cloud)*1.6);
+    float cn = fbm(q+vec2(time*.015,time*.02)), th = mix(1.02,-.45,cloud), ca = smoothstep(th,th+.42,cn)*min(1.,cloud*1.7);
+    col = mix(col,mix(vec3(1.,.84,.66),vec3(1.,.97,.9),cn),ca);
+  }
+  vec2 v = s-vec2(.5,.45); col *= 1.-dot(v,v)*.24;
+  gl_FragColor = vec4(col,1.);
+}`;
+function initGL() {
+  try { gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) { gl = null; }
+  if (!gl) return false;
+  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  try { prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link'); } catch (e) { if (TEST) console.error(String(e)); gl = null; return false; }
+  gl.useProgram(prog); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  for (const n of ['iA', 'iB', 'bA', 'cA', 'cB', 'gc', 'gA', 'gB', 'ex', 'nt', 'ctr', 'mixv', 'r', 'contain', 'blur', 'cloud', 'time', 'mode', 'trT', 'tr', 'soft', 'vA', 'vB']) U[n] = gl.getUniformLocation(prog, n);
+  ['iA', 'iB', 'bA', 'vA', 'vB'].forEach((n, i) => gl.uniform1i(U[n], i));
+  for (let i = 0; i < 4; i++) POOL.push({ t: tex(null), key: '', used: 0 });
+  return true;
+}
+function tex(src) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); if (src) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([43, 15, 10])); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
+const shrink = (src, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, w, h); return c; };
+function blurOf(im) {            // a small, very soft copy of a picture: the backdrop on wide screens, and the veil a change of scene passes through
+  const c = shrink(shrink(shrink(shrink(im, 144, 256), 48, 86), 16, 28), 96, 170), x = c.getContext('2d'); x.globalAlpha = .5;
+  for (const [dx, dy] of [[3, 0], [-3, 0], [0, 3], [0, -3], [2, 2], [-2, -2], [2, -2], [-2, 2]]) x.drawImage(c, dx, dy);
+  return c;
+}
+function texFor(ck, f) {            // a small pool of textures for the chapters' frames: a frame is uploaded only when it is first needed
+  const key = ck + f[0] + ':' + f[1]; let o = POOL.find((q) => q.key === key);
+  if (!o) { o = POOL.reduce((a, b) => (a.used <= b.used ? a : b)); gl.bindTexture(gl.TEXTURE_2D, o.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, f[2]); o.key = key; }
+  o.used = ++stamp; return o.t;
+}
+// keep the view inside the picture: the centre is held back from the edges by half of what is visible
+function cam([z, cx, cy]) { const zz = z * (contain ? clamp(r / 1.9, 1, 1.45) : 1), sx = (contain ? 1 : r > 1 ? 1 : r) / zz, sy = (contain || r <= 1 ? 1 : 1 / r) / zz; return [zz, contain ? cx : clamp(cx, sx / 2, 1 - sx / 2), sy >= 1 ? .5 : clamp(cy, sy / 2, 1 - sy / 2)]; }
+const still = (i, c) => ({ t: gl ? (TEX[i] || TEX[2] || TEX[0]) : null, c, g: G0, e: 1, n: 0, bg: BLS[i] || BLS[0], url: SIMG[i] ? STILL[i] : STILL[2], ver: i === 4, over: i === 6, sg: 's' + i });
+function frm(ck, seg, k, z) { const f = frameAt(ck, seg, k); if (!f) return null; return { t: gl ? texFor(ck, f) : null, c: [z, .5, .46], g: CH[ck].g, e: CH[ck].e, n: CH[ck].n, bg: BLF[ck][f[0]] || BLF[ck][0], url: frameName(ck, f[0], f[1]), sg: ck + f[0] }; }
+// the stills that now move. Each has a clip, scrubbed by the scroll like the chapters; the still itself stands in until its clip has arrived
+const LIVE = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 7: 6, 8: 7, 9: 8, 10: 9 };
+function liveAt(i, c, k) {          // frame k of still i's clip; a negative k counts back from the end
+  const q = LIVE[i], n = CH.x.seq[q], s = still(i, c); if (!n) return s;
+  const f = frameAt('x', q, k < 0 ? n + k : Math.min(k, n - 1)); if (!f) return s;
+  s.t = gl ? texFor('x', f) : null; s.url = frameName('x', f[0], f[1]); return s;
+}
+function play(o, i, c, u) {         // still i's clip at u, 0 to 1: two neighbouring frames, mixed
+  const n = CH.x.seq[LIVE[i]]; if (!n) { o.A = o.B = still(i, c); o.m = 0; return; }
+  const x = clamp(u, 0, 1) * (n - 1), k0 = Math.floor(x); o.A = liveAt(i, c, k0); o.B = liveAt(i, c, k0 + 1); o.m = x - k0;
+}
+function chapter(ck, P, o) {       // inside a moment the first part scrubs its frames; the rest is the change into the next moment
+  const c = CH[ck], M = c.map || [0, 1, 2, 3], ue = c.ue || UE, last = M.length - 1, seg = clamp(Math.floor(P), 0, last), u = P - seg, q = M[seg], n = c.seq[q];
+  if (u <= ue || seg === last) { const k = clamp(u / ue, 0, 1), x = k * (n - 1), k0 = Math.floor(x), k1 = Math.min(k0 + 1, n - 1), z = n === 1 ? 1.1 - .1 * out3(k) : 1; o.A = frm(ck, q, k0, z); o.B = frm(ck, q, k1, z); o.m = x - k0; }
+  else {
+    const t = ss(0, 1, (u - ue) / (1 - ue)), q2 = M[seg + 1]; o.A = frm(ck, q, n - 1, 1 + .05 * t); o.B = frm(ck, q2, 0, (c.seq[q2] === 1 ? 1.1 : 1) + .05 - .05 * t); o.m = t;
+    if (!RM && !(c.soft && c.soft(seg))) { o.mode = c.mode; o.trT = t; o.tr = Math.sin(Math.PI * t); o.gc = c.gc; if (c.ctr) o.ctr = c.ctr; }      // a soft cut inside a round; the fire flares between rounds
+  }
+}
+const spanOf = () => (contain ? [r, 1] : r > 1 ? [1, 1 / r] : [r, 1]);
+const overZ = () => (contain ? 1.12 : clamp(Math.min(r, 1) * .5 / .385, 1, 1.45));      // as close as the overhead view can come and still hold the whole ring
+function phere(x, o) {            // the mandap, the lift to the overhead view, seven rounds in one unbroken shot, the blessing
+  const c = CH.p, n = c.seq[0], zb = overZ();
+  if (x < R1) {
+    const u = (x - PB) / (R1 - PB);
+    if (u <= .58) { const f = u / .58 * (n - 1), k0 = Math.floor(f), k1 = Math.min(k0 + 1, n - 1); o.A = frm('p', 0, k0, 1); o.B = frm('p', 0, k1, 1); o.m = f - k0; }
+    else {                          // the camera rises straight up over the fire
+      const t = (u - .58) / .42; o.A = frm('p', 0, n - 1, 1); if (o.A) o.A.c = [1 + .55 * ss(0, 1, t), .5, lerp(.46, .6, ss(0, 1, t))];
+      o.B = still(6, [zb * lerp(2.2, .94, out3(t)), FXP, FYP]); o.m = ss(0, .72, t); o.sk = .55;
+    }
+  } else if (x < XF) {              // seven rounds: the picture holds still and the couple walk; nothing cuts until the seventh is done
+    const p = (x - R1) / RL, t = ss(6.9, 7, p), pc = [zb * lerp(.94, 1, p / 7), FXP, FYP];
+    o.A = still(6, pc); o.B = liveAt(7, [1.1, .5, .5], 0); o.m = t;
+    if (t > 0 && !RM) { const cc = cam(pc), sp = spanOf(); o.mode = 2; o.trT = t; o.tr = Math.sin(Math.PI * t); o.gc = c.gc; o.ctr = [.5 + (FXP - cc[1]) * cc[0] / sp[0], .5 + (FYP - cc[2]) * cc[0] / sp[1]]; }
+  } else play(o, 7, [1.1 - .1 * out3(clamp((x - XF) / .4, 0, 1)), .5, .5], (x - XF) / .6);      // the blessing: the petals keep coming down
+}
+function vidaai(x, o) {           // night: the wedding car, the rice rasam, the goodbye, the car driving away, and the couple's namaste to close
+  if (x < VB) { const u = (x - XF - .6) / (VB - XF - .6); o.A = liveAt(7, [1 + .18 * u, .5, lerp(.5, .46, u)], -1); o.B = liveAt(8, [lerp(1.4, 1, out3(u)), .5, .56], 0); o.m = ss(.08, .8, u); }      // night falls
+  else if (x < VR) {              // the car waits, its garlands stirring; then from the car to the doorway
+    const u = (x - VB) / (VR - VB), cc = [1 + .5 * ss(.1, .92, u), .5, lerp(.56, .5, u)];
+    if (u <= .42) play(o, 8, cc, u / .42); else { const t = ss(.42, .92, u); o.A = liveAt(8, cc, -1); o.B = frm('v', 0, 0, lerp(1.1, 1, out3(t))); o.m = t; }
+  } else if (x < VG) {            // the rice rasam plays, then the walk to the car
+    const u = (x - VR) / (VG - VR), nv = CH.v.seq[0];
+    if (u <= .74) { const f = u / .74 * (nv - 1), k0 = Math.floor(f), k1 = Math.min(k0 + 1, nv - 1); o.A = frm('v', 0, k0, 1); o.B = frm('v', 0, k1, 1); o.m = f - k0; }
+    else { const t = ss(.74, 1, u); o.A = frm('v', 0, nv - 1, 1 + .06 * t); o.B = frm('v', 1, 0, 1.06 - .06 * t); o.m = t; }
+  } else if (x < VL) {            // the goodbye at the car: her brother pushes, she waves; then we fall in behind it
+    const u = (x - VG) / (VL - VG), nb = CH.v.seq[1];
+    if (u <= .74) { const f = u / .74 * (nb - 1), k0 = Math.floor(f), k1 = Math.min(k0 + 1, nb - 1); o.A = frm('v', 1, k0, 1); o.B = frm('v', 1, k1, 1); o.m = f - k0; }
+    else { const t = ss(.74, 1, u); o.A = frm('v', 1, nb - 1, 1 + .06 * t); o.B = liveAt(9, [lerp(1.2, 1.1, t), .5, .56], 0); o.m = t; }
+  } else if (x < VN) {            // it drives away down the drive; then the two of them
+    const u = (x - VL) / (VN - VL), k = ss(0, .6, u), cl = [lerp(1.1, 1, k), .5, lerp(.56, .5, k)];
+    if (u <= .6) play(o, 9, cl, u / .6); else { const t = ss(.6, 1, u); o.A = liveAt(9, cl, -1); o.B = liveAt(10, [lerp(1.14, 1, out3(t)), .5, .5], 0); o.m = t; }
+  } else play(o, 10, [1, .5, .5], (x - VN) / (XMAX - VN));
+}
+// what is on screen at x: two pictures, where each is looked at, and how one gives way to the other
+function compose(x) {
+  const o = { A: null, B: null, m: 0, mode: 0, trT: 0, tr: 0, blur: 0, cloud: 0, soft: 0, sk: 1, gc: [0, 0, 0], ctr: [.5, .4] }, sp = clamp(Math.abs(spd) * 3, 0, 1.4);
+  if (x <= FLY) {                   // the flight in, as real footage: down over the lake, across the parked cars, to the doors
+    const t = x / KF, c = out3(ss(8.9, 11.4, t)), dz = [lerp(1.3, 1, c), .5, lerp(.47, .5, c)], ca = [lerp(1, 1.1, t / 5.4), .5, .5], cb = [lerp(1, 1.1, (t - 5.4) / 4.4), .5, .5];
+    o.cloud = cloudAt(t);
+    if (t < 4.5) play(o, 0, ca, t / 4.5);
+    else if (t < 5.4) { const d = (t - 4.5) / .9; o.A = liveAt(0, ca, -1); o.B = liveAt(1, [lerp(1.08, 1, out3(d)), .5, .5], 0); o.m = ss(0, 1, d); }
+    else if (t < 8.9) play(o, 1, cb, (t - 5.4) / 3.5);
+    else if (t < 9.8) { const d = (t - 8.9) / .9; o.A = liveAt(1, cb, -1); o.B = liveAt(2, dz, 0); o.m = ss(0, 1, d); }
+    else o.A = o.B = liveAt(2, dz, 0);
+  } else if (x <= WEL) {            // the doors swing open and the light pours out; the welcomers are inside it
+    const u = (x - FLY) / (WEL - FLY), cd = [lerp(1, 1.2, ss(0, 1, u)), .5, lerp(.5, .46, u)];
+    if (u <= .66) play(o, 2, cd, u / .66);
+    else { const d = (u - .66) / .34; o.A = liveAt(2, cd, -1); o.B = liveAt(3, [lerp(1.18, 1, out3(d)), .5, .5], 0); o.m = ss(0, 1, d); }
+  } else if (x <= VER) {            // past the welcomers, who keep throwing their petals, into the veranda
+    const u = x - WEL, cw = [zWalk(u), .5, lerp(.5, .47, u)];
+    if (u <= .56) play(o, 3, cw, u / .56);
+    else { const d = (u - .56) / .44; o.A = liveAt(3, cw, -1); o.B = liveAt(4, [lerp(1.22, 1, out3(d)), .5, .5], 0); o.m = ss(0, 1, d); o.sk = .8; }
+    o.blur = clamp(zrate(zWalk, u) * .012, 0, .075) * sp;
+  } else if (x <= HB) {             // the veranda stirs for a moment; then into the first arch, and the Haldi is inside it
+    const u = x - VER, k = ss(0, .7, u), ce = [zEnter(u), lerp(.5, .2, k), lerp(.5, .46, k)];
+    if (u <= .5) play(o, 4, ce, u / .5);
+    else { o.A = liveAt(4, ce, -1); o.B = frm('h', 0, 0, lerp(1.16, 1, out3(ss(.4, 1, u)))); o.m = ss(.5, .95, u); o.sk = .8; }
+    o.blur = clamp(zrate(zEnter, u) * .012, 0, .075) * sp;
+  } else if (x <= HE) chapter('h', x - HB, o);
+  else if (x <= SB) { const u = (x - HE) / (SB - HE); o.A = frm('h', 3, CH.h.seq[3] - 1, 1 + .06 * u); o.B = frm('s', 0, 0, 1.06 - .06 * u); o.m = ss(0, 1, u); }      // the Haldi softly gives way to the Sangeet
+  else if (x <= SE) chapter('s', x - SB, o);
+  else if (x <= AIS) { const u = (x - SE) / (AIS - SE); o.A = frm('s', 3, CH.s.seq[3] - 1, 1 + .06 * u); o.B = liveAt(5, [lerp(1.14, 1, out3(u)), .5, .5], 0); o.m = ss(0, .8, u); }      // the dance floor gives way to the carpet
+  else if (x <= PB) {               // down the carpet to the mandap, between the guests and their petals: the push is the walk, with a small step in it
+    const u = x - AIS, z = zAisle(u), bob = RM ? 0 : Math.sin(u * Math.PI * 10) * .0045 * (1 - ss(.7, 1, u)) / z, cf = [z, .5, lerp(.5, .492, ss(0, .8, u)) + bob];
+    if (u <= .55) play(o, 5, cf, u / .55);
+    else { o.A = liveAt(5, cf, -1); o.B = frm('p', 0, 0, lerp(1.22, 1, out3(ss(.35, 1, u)))); o.m = ss(.55, .97, u); o.sk = .8; }
+    o.blur = clamp(zrate(zAisle, u) * .012, 0, .075) * sp;
+  } else if (x < XF + .6) phere(x, o);
+  else vidaai(x, o);
+  if (RM) { o.blur = 0; o.cloud = 0; }
+  if (!o.A) o.A = o.B; if (!o.B) { o.B = o.A; o.m = 0; o.mode = 0; }
+  o.soft = o.A && o.A.sg !== o.B.sg ? Math.sin(Math.PI * clamp(o.m, 0, 1)) * o.sk * (o.mode ? .6 : 1) : 0;      // every change of picture gets the same soft touch
+  return o;
+}
+function draw() {
+  const o = compose(X); if (!o.A) return;
+  vcam = o.A.ver ? cam(o.A.c) : o.B.ver ? cam(o.B.c) : null;
+  ocam = o.A.over ? { c: cam(o.A.c), a: o.B.over ? 1 : 1 - o.m } : o.B.over ? { c: cam(o.B.c), a: o.m } : null;
+  if (!gl) { const u = (o.m > .5 ? o.B : o.A).url; if (draw.fb !== u) { draw.fb = u; $('#fb').style.backgroundImage = `url(${u})`; } return; }
+  const main = o.m > .5 ? o.B : o.A;
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, o.A.t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, o.B.t); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, main.bg || main.t); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, o.A.bg || o.A.t); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, o.B.bg || o.B.t);
+  gl.uniform3fv(U.cA, cam(o.A.c)); gl.uniform3fv(U.cB, cam(o.B.c)); gl.uniform4fv(U.gA, o.A.g); gl.uniform4fv(U.gB, o.B.g); gl.uniform2f(U.ex, o.A.e, o.B.e); gl.uniform2f(U.nt, o.A.n, o.B.n); gl.uniform2fv(U.ctr, o.ctr); gl.uniform3fv(U.gc, o.gc);
+  gl.uniform1f(U.mixv, o.m); gl.uniform1f(U.mode, o.mode); gl.uniform1f(U.trT, o.trT); gl.uniform1f(U.tr, o.tr); gl.uniform1f(U.blur, o.blur); gl.uniform1f(U.cloud, o.cloud); gl.uniform1f(U.soft, o.soft);
+  gl.uniform1f(U.r, r); gl.uniform1f(U.contain, contain ? 1 : 0); gl.uniform1f(U.time, time);
+  gl.viewport(0, 0, cv.width, cv.height); gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+// ------------------------------------------------------------ petals and confetti over the picture: the welcomers' shower, then each chapter's own
+const fx = $('#fx'), g = fx.getContext('2d'), PET = [], DUST = [];
+const ROSE = ['#d81e3f', '#e8415f', '#f06a86', '#ffb02e', '#f59a1b', '#fff1e0'], HAL = ['#f59a1b', '#ffb52e', '#ffc94d', '#e9780c', '#ffd873', '#e0406a', '#f0668a'], SAN = ['#ff5cae', '#ffb52e', '#e8b26a', '#ffd873', '#fff1e0', '#e0406a', '#f0668a'];
+const S = () => Math.max(W, H) / 800;
+// what is falling here: how many a second, which colours, and how much of it is paper
+function weather(x) {
+  if (x < FLY + .35) return [0, ROSE, 0];
+  if (x < VER + .6) return [lerp(.8, 8, ss(FLY + .35, WEL, x) * (1 - ss(WEL + .2, VER, x))), ROSE, 0];
+  if (x < HE + .28) return [CH.h.rain[clamp(Math.round(x - HB), 0, 3)], HAL, 0];
+  if (x < SE + .3) return [CH.s.rain[clamp(Math.round(x - SB), 0, 3)], SAN, .62];
+  if (x < R1 - .2) return [x < PB - .2 ? 6 : 1.6, ROSE, 0];      // the guests along the carpet throw petals
+  if (x > VR - .25 && x < VG - .3) return [5, RICE, 0, .42];      // the rice she throws
+  if (x > XF + .5) return [x > VN - .3 ? 1.2 : 2.4, ROSE, 0];
+  return [x > XF - .12 ? 9 : 1.1 + .45 * clamp(Math.floor((x - R1) / RL), 0, 6), ROSE, 0];
+}
+const RICE = ['#fffaf0', '#f6ecd2', '#ffffff', '#f1e3bd'];
+const piece = (o) => { const [, pal, paper, size] = weather(X); return Object.assign({ rot: rnd(0, 6.28), ph: rnd(0, 6.28), c: pick(pal), k: Math.random() < paper, sz: rnd(5, 9) * (size || 1) }, o); };
+function petal(x, y, vx, vy, z) { if (PET.length > 150) return; PET.push(piece({ x, y, vx, vy, z, vr: rnd(-2.4, 2.4), w: rnd(1.6, 3.2), life: 0 })); }
+let acc = 0;
+function spawnRain(dt) { const rate = weather(X)[0] * (RM ? .3 : 1) * (W > H ? 1.5 : 1); acc += rate * dt; while (acc > 1) { acc--; const z = rnd(.55, 1.9); petal(rnd(-.05, 1.05) * W, -20, rnd(-14, 14) * S(), rnd(52, 96) * z * S(), z); } }
+function toss(x, y, n) { for (let i = 0; i < n; i++) PET.push(piece({ x: x + rnd(-10, 10), y: y + rnd(-10, 10), vx: rnd(-150, 150) * S(), vy: rnd(-380, -120) * S(), g: 620 * S(), z: rnd(.8, 1.5), vr: rnd(-5, 5), w: rnd(2, 4), life: .3 })); }
+const shadeDot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const q = c.getContext('2d'), gr = q.createRadialGradient(32, 32, 4, 32, 32, 32); gr.addColorStop(0, 'rgba(58,18,4,.55)'); gr.addColorStop(.6, 'rgba(58,18,4,.3)'); gr.addColorStop(1, 'rgba(58,18,4,0)'); q.fillStyle = gr; q.fillRect(0, 0, 64, 64); return c; })();
+const SPK = []; let sacc = 0;
+// the rounds: both figures are set on the circle around the fire by how far the scroll has got. He walks ahead for four rounds;
+// then she passes him on the outside and leads the last three. It is one continuous movement from the first step to the last.
+function drawCouple(dt) {
+  if (!ocam || ocam.a < .02 || !SPR.g || !SPR.b) return;
+  const [z, cx, cy] = ocam.c, sp = spanOf(), k = z / sp[0] * W / 720, fx0 = (.5 + (FXP - cx) * z / sp[0]) * W, fy0 = (.5 + (FYP - cy) * z / sp[1]) * H;      // k: screen pixels per picture pixel
+  const p = clamp((X - R1) / RL, 0, 7), sw = ss(3.7, 4, p), base = -Math.PI / 2 + 2 * Math.PI * p, half = DSEP / 2 * (1 - 2 * sw), ag = base + half, ab = base - half, rb = RADP + Math.sin(Math.PI * sw) * 44, st = p * Math.PI * 24;
+  const G = [fx0 + Math.cos(ag) * RADP * k, fy0 + Math.sin(ag) * RADP * k], B = [fx0 + Math.cos(ab) * rb * k, fy0 + Math.sin(ab) * rb * k];
+  const put = (im, q, a, w) => { const h = w * im.height / im.width; g.save(); g.translate(q[0], q[1]); g.rotate(a); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore(); };
+  g.globalAlpha = ocam.a;
+  if (!RM) {                        // the fire breathes, and throws a few sparks
+    const fl = .5 + .5 * Math.sin(time * 9.1) * Math.sin(time * 5.3 + 1), fs = (190 + 40 * fl) * k; g.globalCompositeOperation = 'lighter'; g.globalAlpha = ocam.a * (.55 + .3 * fl); g.drawImage(glowDot, fx0 - fs / 2, fy0 - fs / 2, fs, fs);
+    sacc += dt * 14; while (sacc > 1) { sacc--; if (SPK.length < 40) SPK.push({ a: rnd(0, 6.28), d: rnd(6, 26), v: rnd(26, 70), life: 0, max: rnd(.6, 1.3), s: rnd(7, 13) }); }
+    for (let i = SPK.length - 1; i >= 0; i--) { const q = SPK[i]; q.life += dt; q.d += q.v * dt; if (q.life > q.max) { SPK.splice(i, 1); continue; } const ss2 = q.s * k; g.globalAlpha = ocam.a * (1 - q.life / q.max) * .9; g.drawImage(glowDot, fx0 + Math.cos(q.a) * q.d * k - ss2 / 2, fy0 + Math.sin(q.a) * q.d * k - ss2 / 2, ss2, ss2); }
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = ocam.a;
+  }
+  for (const [q, w] of [[G, 116], [B, 196]]) g.drawImage(shadeDot, q[0] - w * k / 2 + 7 * k, q[1] - w * k / 2 + 9 * k, w * k, w * k);      // soft shadows on the marble
+  const mx = (G[0] + B[0]) / 2, my = (G[1] + B[1]) / 2, ox = (mx - fx0) * .1, oy = (my - fy0) * .1;      // the knotted cloth between them
+  g.lineCap = 'round'; g.beginPath(); g.moveTo(G[0], G[1]); g.quadraticCurveTo(mx + ox, my + oy, B[0], B[1]); g.strokeStyle = '#a5121f'; g.lineWidth = 9 * k; g.stroke(); g.strokeStyle = 'rgba(232,184,74,.85)'; g.lineWidth = 1.6 * k; g.stroke();
+  put(SPR.g, G, ag + Math.sin(st) * .05, 96 * k); put(SPR.b, B, ab + Math.sin(st + 1.3) * .06, 168 * k);
+  g.globalAlpha = 1;
+}
+for (let i = 0; i < 22; i++) DUST.push({ x: Math.random(), y: Math.random(), s: rnd(.5, 1.6), p: rnd(0, 6.28), v: rnd(.006, .02) });
+const glowDot = (() => { const c = document.createElement('canvas'); c.width = c.height = 48; const q = c.getContext('2d'), gr = q.createRadialGradient(24, 24, 0, 24, 24, 24); gr.addColorStop(0, 'rgba(255,226,150,.9)'); gr.addColorStop(.35, 'rgba(255,200,90,.32)'); gr.addColorStop(1, 'rgba(255,190,70,0)'); q.fillStyle = gr; q.fillRect(0, 0, 48, 48); return c; })();
+function drawFx(dt) {
+  g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, W, H); const push = clamp(spd, -1.4, 1.4) * 260 * S(), dust = ss(FLY, WEL, X);      // the pieces are swept along while you scroll
+  if (!RM && dust > 0) { g.globalCompositeOperation = 'lighter'; for (const d of DUST) { d.y -= d.v * dt; if (d.y < -.05) { d.y = 1.05; d.x = Math.random(); } const a = .35 + .35 * Math.sin(time * 1.3 + d.p), sz = 22 * d.s * S(); g.globalAlpha = a * .6 * dust; g.drawImage(glowDot, d.x * W + Math.sin(time * .3 + d.p) * 14 - sz / 2, d.y * H - sz / 2, sz, sz); } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
+  drawCouple(dt);
+  for (let i = PET.length - 1; i >= 0; i--) {
+    const p = PET[i]; p.life += dt; p.vy += (p.g || 0) * dt; p.x += (p.vx + Math.sin(time * p.w + p.ph) * 26 * p.z * S()) * dt; p.y += (p.vy - push * p.z) * dt; p.rot += p.vr * dt; if (p.y > H + 40 || p.y < -80 || p.life > 14) { PET.splice(i, 1); continue; }
+    const sz = p.sz * p.z * S() * 1.25, sq = .3 + .7 * Math.abs(Math.cos(time * p.w * .9 + p.ph)); g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.globalAlpha = (p.z > 1.35 ? .78 : .95) * Math.min(1, p.life * 4); g.fillStyle = p.c; g.beginPath();
+    if (p.k) g.rect(-sz * .8, -sz * .5 * sq, sz * 1.6, sz * sq); else g.ellipse(0, 0, sz, sz * .58 * sq, 0, 0, 6.283); g.fill(); g.fillStyle = 'rgba(255,255,255,.2)'; g.beginPath(); g.ellipse(-sz * .2, -sz * .12 * sq, sz * .5, sz * .2 * sq, 0, 0, 6.283); g.fill(); g.restore();
+  }
+  g.globalAlpha = 1;
+}
+
+// ------------------------------------------------------------ the words: each panel knows where on the walk it arrives and leaves; words and letters rise in on their own beat
+const panels = $$('.panel').map((el) => {
+  const en = el.querySelector('.en'), text = en.textContent; en.textContent = ''; en.setAttribute('aria-label', text); const chars = [];
+  text.split(' ').forEach((word, wi, arr) => { const wd = document.createElement('span'); wd.className = 'wd'; wd.setAttribute('aria-hidden', 'true'); for (const ch of word) { const c = document.createElement('span'); c.className = 'c'; c.textContent = ch; wd.appendChild(c); chars.push(c); } en.appendChild(wd); if (wi < arr.length - 1) en.appendChild(document.createTextNode(' ')); });
+  const ws = [...el.querySelectorAll('.w')]; ws.forEach((w) => { w.dataset.t = w.textContent; });
+  let a0, a1, l0, l1; if (el.dataset.at) { const at = +el.dataset.at; a0 = at - .3; a1 = at - .14; l0 = at + .5; l1 = at + .68; } else { [a0, a1] = el.dataset.in.split(',').map(Number); [l0, l1] = el.dataset.out.split(',').map(Number); }
+  if (el.dataset.leave) [l0, l1] = el.dataset.leave.split(',').map(Number);
+  if (el.dataset.hold) { l0 = 98; l1 = 99; }
+  return { el, a0, a1, l0, l1, low: el.dataset.low ? 1 : 0, d: a1 - a0, words: ws, chars, rest: [...el.querySelectorAll('.meta,.act,.sign')], vis: false };
+});
+const scrim = $('.scrim'), welcome = $('#welcome'), arches = $('#arches'), archEls = $$('.arch'), rounds = $('#rounds'), roundEls = $$('#rounds i');
+function words() {
+  let cover = 0, low = 0;
+  for (const p of panels) {
+    const on = X > p.a0 - .02 && X < p.l1 + .05;
+    if (on !== p.vis) { p.vis = on; p.el.style.visibility = on ? 'visible' : 'hidden'; } if (!on) continue;
+    const l = ss(p.l0, p.l1, X), on1 = ss(p.a0, p.a1, X) * (1 - l); cover = Math.max(cover, on1); if (p.low) low = Math.max(low, on1 > 0 ? 1 : 0);
+    p.words.forEach((w, j) => {
+      const a = out3(ss(p.a0 + j * p.d * .15, p.a1 + j * p.d * .15, X)), lj = ss(p.l0 + j * .02, p.l1 + j * .02, X);
+      w.style.setProperty('--sh', (150 - (((X * 1.4 + time * .06 + j * .11) % 1 + 1) % 1) * 200).toFixed(1) + '%');
+      w.style.opacity = (a * (1 - lj)).toFixed(3); w.style.transform = RM ? '' : `translate3d(0,${((1 - a) * 46 - lj * 34).toFixed(1)}px,0)`;
+    });
+    p.chars.forEach((c, k) => { const a = out3(ss(p.a0 + p.d * .45 + k * p.d * .02, p.a1 + p.d * .25 + k * p.d * .02, X)); c.style.opacity = (a * (1 - l)).toFixed(3); c.style.transform = RM ? '' : `translate3d(0,${((1 - a) * 18 - l * 16).toFixed(1)}px,0)`; });
+    p.rest.forEach((el, k) => { const a = ss(p.a1 + k * p.d * .2, p.a1 + p.d * .7 + k * p.d * .2, X) * (1 - l); el.style.opacity = a.toFixed(3); el.style.transform = `translate3d(0,${((1 - a) * 18).toFixed(1)}px,0)`; });
+  }
+  scrim.style.opacity = cover.toFixed(3); if (words.low !== low) { words.low = low; scrim.style.setProperty('--low', low); }      // the wash under the words is only there while words are
+  // the welcome card is there around the welcome stop; the arch names ride on the veranda picture
+  const wv = ss(WEL - .22, WEL - .02, X) * (1 - ss(WEL + .08, WEL + .3, X));
+  if (words.wv !== wv) { words.wv = wv; welcome.style.opacity = wv.toFixed(3); welcome.style.visibility = wv > .01 ? 'visible' : 'hidden'; welcome.style.transform = `translateX(-50%) translateY(${((1 - wv) * 26).toFixed(1)}px)`; welcome.setAttribute('aria-hidden', wv > .5 ? 'false' : 'true'); }
+  // seven lamps for seven rounds: one more is lit as each round begins
+  const rc = X < R1 - .14 ? 0 : clamp(Math.floor((X - R1 + .14) / RL) + 1, 1, 7), rv = ss(R1 - .34, R1 - .14, X) * (1 - ss(XF + .3, XF + .6, X));
+  if (words.rc !== rc) { words.rc = rc; roundEls.forEach((el, i) => el.classList.toggle('on', i < rc)); rounds.setAttribute('aria-label', rc ? `Round ${rc} of 7` : 'Seven rounds'); }
+  if (words.rv !== rv) { words.rv = rv; rounds.style.opacity = rv.toFixed(3); rounds.style.visibility = rv > .01 ? 'visible' : 'hidden'; }
+  const av = vcam ? ss(VER - .28, VER - .06, X) * (1 - ss(VER + .26, VER + .5, X)) : 0;
+  arches.style.opacity = av.toFixed(3); arches.style.visibility = av > .01 ? 'visible' : 'hidden';
+  if (av > .01) { const span = contain ? [r, 1] : r > 1 ? [1, 1 / r] : [r, 1]; for (const a of archEls) a.style.transform = `translate(-50%,-50%) translate(${((.5 + (+a.dataset.u - vcam[1]) * vcam[0] / span[0]) * W).toFixed(1)}px,${((.5 + (+a.dataset.v - vcam[2]) * vcam[0] / span[1]) * H).toFixed(1)}px)`; }
+}
+const zone = (x) => (x < FLY - .01 ? 'fly' : x < FLY + .3 ? 'door' : x < WEL + .3 ? 'welcome' : x < HB - .3 ? 'veranda' : x < HE + .28 ? 'haldi' : x < SE + .3 ? 'sangeet' : x < PB - .3 ? 'carpet' : x < XF + .5 ? 'phere' : 'vidaai');
+function ui() {
+  $('#bar i').style.width = (X / XMAX * 100).toFixed(2) + '%';
+  const z = zone(X); if (ui.z !== z) { ui.z = z; document.body.dataset.zone = z; }
+  const end = tX >= XMAX - .01, lab = end ? 'Walk in again' : tX < FLY - .01 ? 'Skip to the doors' : 'Go on'; if (ui.lab !== lab) { ui.lab = lab; $('#next').classList.toggle('again', end); $('#next').setAttribute('aria-label', lab); }
+  const lc = loadCap(), held = !end && lc < XMAX && tX >= cap() - .012 && (revealed || lc < WEL); if (ui.held !== held) { ui.held = held; document.body.classList.toggle('waiting', held); }
+}
+
+// ------------------------------------------------------------ the welcome card: gold foil to scratch away
+const foil = $('#foil'), card = $('#card'), fc = foil.getContext('2d'); const GRID = { w: 22, h: 16, on: null, n: 0 };
+function paintFoil() {
+  const b = card.getBoundingClientRect(), w = Math.max(10, Math.round(b.width)), h = Math.max(10, Math.round(b.height)), d = Math.min(devicePixelRatio || 1, 2); foil.width = w * d; foil.height = h * d; fc.setTransform(d, 0, 0, d, 0, 0);
+  const gr = fc.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#b8862b'); gr.addColorStop(.25, '#f3d27a'); gr.addColorStop(.5, '#c9973a'); gr.addColorStop(.72, '#f7df93'); gr.addColorStop(1, '#a87722'); fc.globalCompositeOperation = 'source-over'; fc.fillStyle = gr; fc.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1400; i++) { fc.fillStyle = Math.random() < .5 ? 'rgba(255,248,214,.22)' : 'rgba(120,70,10,.16)'; fc.fillRect(Math.random() * w, Math.random() * h, 1.4, 1.4); }
+  fc.strokeStyle = 'rgba(107,29,20,.35)'; fc.lineWidth = 1; fc.strokeRect(9.5, 9.5, w - 19, h - 19);
+  fc.fillStyle = '#6b1d14'; fc.textAlign = 'center'; fc.textBaseline = 'middle'; fc.font = '400 40px "Rozha One",serif'; fc.fillText('यहाँ खुरचिए', w / 2, h / 2 - 16); fc.font = '700 19px "Bodoni Moda",serif'; fc.fillText('Scratch here', w / 2, h / 2 + 26);
+  GRID.on = new Uint8Array(GRID.w * GRID.h); GRID.n = 0;
+}
+let sc = null;
+function scratch(x, y) {
+  const b = foil.getBoundingClientRect(), px = x - b.left, py = y - b.top, R = Math.max(20, b.width * .085); fc.globalCompositeOperation = 'destination-out'; fc.lineCap = fc.lineJoin = 'round'; fc.lineWidth = R * 2;
+  fc.beginPath(); fc.moveTo(sc ? sc[0] : px, sc ? sc[1] : py); fc.lineTo(px + .01, py + .01); fc.stroke(); sc = [px, py];
+  const cw = b.width / GRID.w, chh = b.height / GRID.h;      // keep count of how much is gone on a coarse grid
+  for (let gy = Math.max(0, Math.floor((py - R) / chh)); gy <= Math.min(GRID.h - 1, Math.floor((py + R) / chh)); gy++) for (let gx = Math.max(0, Math.floor((px - R) / cw)); gx <= Math.min(GRID.w - 1, Math.floor((px + R) / cw)); gx++) { const i = gy * GRID.w + gx; if (!GRID.on[i] && Math.hypot((gx + .5) * cw - px, (gy + .5) * chh - py) < R) { GRID.on[i] = 1; GRID.n++; } }
+  if (GRID.n / GRID.on.length > .45) reveal();
+}
+function reveal() { if (revealed) return; revealed = true; foil.classList.add('gone'); welcome.classList.add('done'); $('#lead').textContent = 'You are welcome here'; const b = card.getBoundingClientRect(); toss(b.left + b.width / 2, b.top, 30); }
+foil.addEventListener('pointerdown', (e) => { if (revealed) return; e.stopPropagation(); e.preventDefault(); sc = null; foil.setPointerCapture && foil.setPointerCapture(e.pointerId); scratch(e.clientX, e.clientY); foil.dataset.s = '1'; });
+foil.addEventListener('pointermove', (e) => { if (foil.dataset.s !== '1' || revealed) return; e.stopPropagation(); scratch(e.clientX, e.clientY); });
+const endScratch = (e) => { if (foil.dataset.s === '1') { e.stopPropagation(); foil.dataset.s = ''; sc = null; } }; foil.addEventListener('pointerup', endScratch); foil.addEventListener('pointercancel', endScratch);
+$('#revealBtn').addEventListener('click', (e) => { e.stopPropagation(); reveal(); });
+function nudge() { if (card.classList.contains('nudge')) return; card.classList.add('nudge'); setTimeout(() => card.classList.remove('nudge'), 520); }
+// the countdown to the first celebration, the Haldi at 11 AM on 15 February 2027, India time
+const T0 = Date.parse('2027-02-15T11:00:00+05:30');
+function countdown() { const d = Math.max(0, T0 - Date.now()), s = Math.floor(d / 1000); $('#cdD').textContent = Math.floor(s / 86400); $('#cdH').textContent = Math.floor(s % 86400 / 3600); $('#cdM').textContent = Math.floor(s % 3600 / 60); $('#cdS').textContent = s % 60; }
+
+// ------------------------------------------------------------ moving: the flight plays by itself; after that scrolling, dragging, keys and the button all walk the visitor on
+// nothing is shown before it has arrived: the walk waits, a step ahead of the visitor, for the next scene's pictures
+const segDone = (ck, i) => FR[ck][i].every((f) => f !== null), got = (i) => SIMG[i] !== undefined;
+const GATES = [[KF * .5, () => segDone('x', 0)], [KF * 4.4, () => segDone('x', 1)], [FLY - .05, () => segDone('x', 2) && got(3)], [WEL - .05, () => segDone('x', 3) && got(4)], [VER - .05, () => segDone('x', 4)],
+  [VER + .35, () => segDone('h', 0)], [HB + UE - .04, () => segDone('h', 1)], [HB + 1 + UE - .04, () => segDone('h', 2)], [HB + 2 + UE - .04, () => segDone('h', 3)],
+  [HE - .04, () => segDone('s', 0)], [SB + UE - .04, () => segDone('s', 1)], [SB + 1 + UE - .04, () => segDone('s', 2)], [SB + 2 + UE - .04, () => segDone('s', 3)], [SE - .04, () => got(5) && segDone('x', 5)], [AIS + .4, () => segDone('p', 0)],
+  [R1 - .32, () => got(6)], [XF - .16, () => got(7) && segDone('x', 6)], [XF + .38, () => got(8) && segDone('x', 7)], [VB + .36, () => segDone('v', 0)], [VR + .7, () => segDone('v', 1)], [VG + .88, () => got(9) && segDone('x', 8)], [VL + .5, () => got(10) && segDone('x', 9)]];
+let gateI = 0;
+const loadCap = () => { while (gateI < GATES.length && GATES[gateI][1]()) gateI++; return gateI < GATES.length ? GATES[gateI][0] : XMAX; };
+const cap = () => (revealed ? loadCap() : Math.min(WEL, loadCap()));       // and the welcome has to be opened before the walk goes on
+function playTo(to, v) { auto = { want: clamp(to, 0, revealed ? XMAX : WEL), v }; vel = 0; }
+function step(dir) {
+  if (dir > 0) { if (!revealed && tX >= WEL - .02) { nudge(); return; } const t = STOPS.find((s) => s > tX + .03); playTo(t === undefined ? XMAX : t, tX < FLY - .02 ? .9 : tX < WEL - .02 ? .3 : tX >= R1 - .02 && tX < XF - .02 ? .19 : .32); }
+  else { const t = [...STOPS].reverse().find((s) => s < tX - .03); playTo(t === undefined ? 0 : t, .9); }
+}
+addEventListener('pointerdown', (e) => { if (e.target.closest('button') || e.target === foil) return; drag = { y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), moved: 0 }; auto = null; vel = 0; idle = 0; });
+addEventListener('pointermove', (e) => { if (!drag) return; const now = performance.now(), dy = e.clientY - drag.y, d = -dy / (H * 1.1); drag.y = e.clientY; drag.moved += Math.abs(dy); if (d > 0 && !revealed && tX >= WEL - .001) nudge(); tX = clamp(tX + d, 0, cap()); const dt = Math.max(8, now - drag.t) / 1000; drag.t = now; vel = lerp(vel, d / dt, .5); idle = 0; });
+function release(e) { if (!drag) return; const d = drag; drag = null; if (RM) vel = 0; vel = clamp(vel, -1.6, 1.6); idle = 0; if (e && d.moved < 8 && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 10 && X > FLY + .3) { vel = 0; toss(e.clientX, e.clientY, 14); } }
+addEventListener('pointerup', release); addEventListener('pointercancel', () => { drag = null; vel = 0; });
+addEventListener('wheel', (e) => { const d = e.deltaY * (e.deltaMode === 1 ? 16 : 1) * .0011; if (d > 0 && !revealed && tX >= WEL - .001) nudge(); auto = null; vel = 0; idle = 0; tX = clamp(tX + d, 0, cap()); }, { passive: true });
+addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return; if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); idle = 0; step(1); } else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); idle = 0; step(-1); } });
+$('#next').addEventListener('click', (e) => { e.stopPropagation(); idle = 0; if (tX >= XMAX - .01) { X = tX = 0; playTo(FLY, KF); } else step(1); });
+function resize() { W = innerWidth; H = innerHeight; DPR = Math.min(devicePixelRatio || 1, TEST ? 1 : 2); r = (W / H) / IA; contain = r > 1.5; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); fx.width = Math.round(W * DPR); fx.height = Math.round(H * DPR); if (!revealed) paintFoil(); }
+addEventListener('resize', () => { resize(); if (!TEST) draw(); });
+
+let last = 0, cdT = 0;
+function tick(dt) {
+  time += dt; const X0 = X;
+  if (auto) { const d = clamp(auto.want, 0, cap()) - tX, st = Math.sign(d) * Math.min(Math.abs(d), auto.v * dt); tX += st; if (Math.abs(auto.want - tX) < .0005) { tX = auto.want; auto = null; } }      // held at a scene that is still arriving, it waits and then goes on
+  else if (!drag && Math.abs(vel) > .004) { tX = clamp(tX + vel * dt, 0, cap()); vel *= Math.pow(.03, dt); if (tX <= 0 || tX >= cap()) vel = 0; }
+  else if (!drag && !RM && tX < FLY - .005) { idle += dt; if (idle > 1.4) playTo(FLY, KF); }          // let go during the flight: it carries on to the doors
+  X += (tX - X) * Math.min(1, dt * 14); if (Math.abs(tX - X) < .0002) X = tX;
+  spd += ((X - X0) / Math.max(dt, .001) - spd) * Math.min(1, dt * 7); if (Math.abs(spd) < .0005) spd = 0;
+  cdT += dt; if (cdT > .5) { cdT = 0; countdown(); }
+  spawnRain(dt); draw(); drawFx(dt); words(); ui();
+}
+function frame(now) { const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; tick(dt); requestAnimationFrame(frame); }
+async function init() {
+  if (!initGL()) document.body.classList.add('nogl');
+  const still1 = async (i) => { try { const im = await load(STILL[i]); SIMG[i] = im; if (gl) { TEX[i] = tex(im); BLS[i] = tex(blurOf(im)); } } catch (e) { SIMG[i] = false; } };
+  await Promise.all([0, 1, 2].map(still1));
+  if (!SIMG[0] || !SIMG[2]) { $('#loader small').textContent = 'The pictures did not load. Please reload the page.'; return; }
+  if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise((ok) => setTimeout(ok, 2500))]);
+  resize(); countdown();
+  // the rest comes in behind the flight, in the order the visitor will reach it
+  const rest = (async () => {
+    await loadSeq('x', 0); await Promise.all([loadSeq('x', 1), still1(3), still1(4)]); await loadSeq('x', 2); await Promise.all([5, 6, 7, 8, 9, 10].map(still1));
+    for (const k of ['g', 'b']) { try { SPR[k] = await load('s' + k + '.webp'); } catch (e) {} }
+    for (const [ck, i] of [['x', 3], ['x', 4], ['h', 0], ['h', 1], ['h', 2], ['h', 3], ['s', 0], ['s', 1], ['s', 2], ['s', 3], ['x', 5], ['p', 0], ['x', 6], ['x', 7], ['v', 0], ['v', 1], ['x', 8], ['x', 9]]) await loadSeq(ck, i);
+  })();
+  if (RM || !gl) X = tX = FLY;          // reduced motion, or no WebGL: straight to the doors
+  draw(); words(); ui(); document.body.classList.add('ready');
+  if (TEST) {
+    await rest;
+    // test hooks: move from a to b over sim seconds and leave one finished frame on screen; open the welcome without scratching
+    window.__hshot = (a, b, sim) => { auto = null; if (b > WEL) revealed = true, foil.classList.add('gone'), welcome.classList.add('done'); const n = Math.max(1, Math.round(sim * 30)); for (let i = 1; i <= n; i++) { tX = lerp(a, b, i / n); idle = -1e9; tick(1 / 30); X = tX; } tick(1 / 30); };
+    window.__settle = (sec) => { const n = Math.round(sec * 30); idle = -1e9; for (let i = 0; i < n; i++) tick(1 / 30); };
+    window.__state = () => ({ X: +X.toFixed(3), tX: +tX.toFixed(3), cap: +cap().toFixed(3), revealed, zone: document.body.dataset.zone, scratched: GRID.on ? +(GRID.n / GRID.on.length).toFixed(2) : 0 });
+    document.title = 'ready'; return;
+  }
+  window.__state = () => ({ X: +X.toFixed(3), tX: +tX.toFixed(3), cap: +cap().toFixed(3), revealed, zone: document.body.dataset.zone, scratched: GRID.on ? +(GRID.n / GRID.on.length).toFixed(2) : 0 });
+  requestAnimationFrame((t) => { last = t; frame(t); });
+  if (!RM && gl) setTimeout(() => { if (tX < .01) playTo(FLY, KF); }, 700);          // the flight starts by itself, once the loader has cleared
+}
+addEventListener('error', () => { const s = $('#loader small'); if (s && !document.body.classList.contains('ready')) s.textContent = 'This scene could not start here. Please reload the page.'; });
+init();
+})();
+</script>
+</body>
+</html>
