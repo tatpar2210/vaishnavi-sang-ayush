@@ -146,7 +146,7 @@ body.ready #loader{opacity:0;visibility:hidden}
     <p class="hi huge" lang="hi"><span class="w">हल्दी</span></p>
     <p class="en">Come in yellow. Leave more yellow.</p>
     <p class="meta"><b>Monday, 15 February 2027</b>, 11 AM onwards<br>Rooftop Twilight</p>
-    <p class="act"><i></i>Scroll and let go. The moment plays itself out.</p>
+    <p class="act"><i></i>One gentle scroll. The whole Haldi plays out.</p>
   </section>
   <section class="panel" data-at="6.2">
     <p class="hi" lang="hi"><span class="w">फिर</span> <span class="w">फूलों</span> <span class="w">की</span><br><span class="w">बरसात</span></p>
@@ -159,7 +159,7 @@ body.ready #loader{opacity:0;visibility:hidden}
   <section class="panel" data-at="8.2" data-leave="9.05,9.24">
     <p class="hi" lang="hi"><span class="w">पीला</span> <span class="w">रंग,</span><br><span class="w">पहला</span> <span class="w">आशीर्वाद</span></p>
     <p class="en">Yellow is the first blessing.</p>
-    <p class="act"><i></i>Keep scrolling for the Sangeet</p>
+    <p class="act"><i></i>Next, the Sangeet</p>
   </section>
   <!-- the Sangeet: four moments from 9.6 -->
   <section class="panel" data-at="9.6">
@@ -186,12 +186,12 @@ body.ready #loader{opacity:0;visibility:hidden}
     <p class="hi" lang="hi"><span class="w">अब</span> <span class="w">फेरों</span><br><span class="w">की</span> <span class="w">बारी</span></p>
     <p class="en">Now, to the mandap.</p>
     <p class="meta"><b>Tuesday, 16 February 2027</b>, 11 AM onwards<br>TULIP, Ground floor</p>
-    <p class="act"><i></i>Keep scrolling to walk down the carpet</p>
+    <p class="act"><i></i>One scroll, and the pheras begin</p>
   </section>
   <section class="panel" data-in="15.04,15.2" data-out="15.54,15.69" data-low="1">
     <p class="hi mid" lang="hi"><span class="w">अग्नि</span> <span class="w">साक्षी</span> <span class="w">है</span></p>
     <p class="en wide">With the fire as our witness.</p>
-    <p class="act"><i></i>Seven rounds follow. Keep scrolling.</p>
+    <p class="act"><i></i>Seven rounds follow.</p>
   </section>
   <section class="panel" data-in="15.74,15.9" data-out="16.64,16.79" data-low="1">
     <p class="hi mid" lang="hi"><span class="w">पहला</span> <span class="w">फेरा</span></p>
@@ -300,7 +300,7 @@ const rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Ma
 const FXP = 361 / 720, FYP = 531 / 1280, RADP = 178, DSEP = .78;      // on the overhead picture: where the fire is, the radius the couple walk at (in its pixels), the angle between the two of them
 const IA = 9 / 16, UE = .84, KF = 2.4 / 11.6, FLY = 2.4, WEL = 3.2, VER = 4.2, HB = 5.2, HE = HB + 3 + UE, SB = 9.6, SE = SB + 3 + UE,
   AIS = SE + .9, PB = AIS + 1, R1 = PB + .7, RL = 1.1, XF = R1 + 7 * RL, VB = XF + 1, VR = VB + 1, VG = VR + 1.3, VL = VG + 1.25, VN = VL + 1.2, XMAX = VN + .45;      // the Vidaai: the car, the rice rasam, the goodbye at the car, the car leaving, the namaste      // the carpet stop, the mandap, the first round, a round's length, the blessing
-const STOPS = [0, FLY, WEL, VER, HB, HB + 1, HB + 2, HB + 3, HE, SB, SB + 1, SB + 2, SB + 3, SE, AIS, PB, R1, R1 + RL, R1 + 2 * RL, R1 + 3 * RL, R1 + 4 * RL, R1 + 5 * RL, R1 + 6 * RL, XF, VB, VR, VG, VL, VN, XMAX];
+const RESTS = [0, FLY, WEL, VER, HB, SB, AIS, XF, VB, XMAX];      // the only places the walk comes to rest: the doors, the welcome, the hall, and the opening of each celebration. Everything between two of them is one unbroken glide.
 const STILL = ['k1.webp', 'k2.webp', 'k3.webp', 'd1.webp', 'v1.webp', 'm1.webp', 'm2.webp', 'm3.webp', 'n1.webp', 'n2.webp', 'n3.webp'];      // from the sky, over the cars, the doors, the welcomers, the veranda, the carpet to the mandap, the mandap from straight overhead, the blessing, the wedding car at night, the car driving away, the namaste
 // the two painted chapters. g is the evening grade that brings each one to the palace's sandalwood: warmth, dusk in the shadows, colour strength, and how far cool tones are pulled warm;
 // n is 1 for a scene painted at night, whose blues and greens are taken all the way to a rose dusk
@@ -678,22 +678,23 @@ const GATES = [[KF * .5, () => segDone('x', 0)], [KF * 4.4, () => segDone('x', 1
 let gateI = 0;
 const loadCap = () => { while (gateI < GATES.length && GATES[gateI][1]()) gateI++; return gateI < GATES.length ? GATES[gateI][0] : XMAX; };
 const cap = () => (revealed ? loadCap() : Math.min(WEL, loadCap()));       // and the welcome has to be opened before the walk goes on
-function playTo(to, v) { auto = { want: clamp(to, 0, revealed ? XMAX : WEL), v }; vel = 0; dirU = Math.sign(auto.want - tX) || dirU; }
+function playTo(to, v) { auto = { want: clamp(to, 0, revealed ? XMAX : WEL), v, t: Math.abs(vel) > .05 ? 1 : 0 }; vel = 0; dirU = Math.sign(auto.want - tX) || dirU; }      // no speed given: it glides at the pace of the scene it is passing through
 // let go anywhere between two resting points and the moment plays itself out to the next one, at its own pace: the walk never rests on a half-played scene or a half-made change
-const pace = (x, dir) => (dir < 0 ? .9 : x < FLY - .02 ? KF : x < WEL - .02 ? .3 : x >= R1 - .02 && x < XF - .02 ? .19 : .32);
+const pace = (x, dir) => (dir < 0 ? .9 : x < FLY - .02 ? KF : x < HB - .02 ? .3 : x >= R1 - .02 && x < XF - .02 ? .22 : .24);      // a gentle pace: slow enough to read each line and watch each moment, never stopping
+const rewind = (to) => Math.max(.9, Math.abs(tX - to) / 2.5);
 function carry() {
   if (tX < FLY - .005) { if (tX > .01 || idle > 1.4) playTo(FLY, KF); return; }          // the flight always carries on to the doors
-  let near = STOPS[0]; for (const p of STOPS) if (Math.abs(p - tX) < Math.abs(near - tX)) near = p;
+  let near = RESTS[0]; for (const p of RESTS) if (Math.abs(p - tX) < Math.abs(near - tX)) near = p;
   if (Math.abs(near - tX) < .012) { if (tX !== near) playTo(near, .3); return; }          // already as good as there: settle exactly
-  const t = dirU < 0 ? [...STOPS].reverse().find((p) => p < tX) : STOPS.find((p) => p > tX);
-  playTo(t === undefined ? (dirU < 0 ? 0 : XMAX) : t, pace(tX, dirU));
+  if (dirU < 0) { const t = [...RESTS].reverse().find((p) => p < tX); playTo(t === undefined ? 0 : t, rewind(t || 0)); }
+  else { const t = RESTS.find((p) => p > tX); playTo(t === undefined ? XMAX : t); }          // however small the scroll was, the whole section plays out to its end
 }
 function step(dir) {
-  if (dir > 0) { if (!revealed && tX >= WEL - .02) { nudge(); return; } const t = STOPS.find((s) => s > tX + .03); playTo(t === undefined ? XMAX : t, tX < FLY - .02 ? .9 : tX < WEL - .02 ? .3 : tX >= R1 - .02 && tX < XF - .02 ? .19 : .32); }
-  else { const t = [...STOPS].reverse().find((s) => s < tX - .03); playTo(t === undefined ? 0 : t, .9); }
+  if (dir > 0) { if (!revealed && tX >= WEL - .02) { nudge(); return; } const t = RESTS.find((p) => p > tX + .03); playTo(t === undefined ? XMAX : t, tX < FLY - .02 ? .9 : undefined); }
+  else { const t = [...RESTS].reverse().find((p) => p < tX - .03); playTo(t === undefined ? 0 : t, rewind(t || 0)); }
 }
-addEventListener('pointerdown', (e) => { if (e.target.closest('button') || e.target === foil) return; drag = { y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), moved: 0, s: tX }; auto = null; vel = 0; idle = 0; });
-addEventListener('pointermove', (e) => { if (!drag) return; const now = performance.now(), dy = e.clientY - drag.y, d = -dy / (H * 1.1); drag.y = e.clientY; drag.moved += Math.abs(dy); if (d > 0 && !revealed && tX >= WEL - .001) nudge(); tX = clamp(tX + d, 0, cap()); const dt = Math.max(8, now - drag.t) / 1000; drag.t = now; vel = lerp(vel, d / dt, .5); idle = 0; });
+addEventListener('pointerdown', (e) => { if (e.target.closest('button') || e.target === foil) return; drag = { y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), moved: 0, s: tX }; vel = 0; idle = 0; });      // a finger down holds the glide; only a real drag takes it over
+addEventListener('pointermove', (e) => { if (!drag) return; const now = performance.now(), dy = e.clientY - drag.y, d = -dy / (H * 1.1); drag.y = e.clientY; drag.moved += Math.abs(dy); if (drag.moved < 6) return; auto = null; if (d > 0 && !revealed && tX >= WEL - .001) nudge(); tX = clamp(tX + d, 0, cap()); const dt = Math.max(8, now - drag.t) / 1000; drag.t = now; vel = lerp(vel, d / dt, .5); idle = 0; });
 function release(e) { if (!drag) return; const d = drag; drag = null; if (RM) vel = 0; vel = clamp(vel, -1.6, 1.6); idle = 0; if (e && d.moved < 8 && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 10 && X > FLY + .3) { vel = 0; toss(e.clientX, e.clientY, 14); } else { const net = tX - d.s; dirU = Math.abs(vel) > .15 ? Math.sign(vel) : Math.abs(net) > .02 ? Math.sign(net) : dirU; } }
 addEventListener('pointerup', release); addEventListener('pointercancel', () => { drag = null; vel = 0; });
 addEventListener('wheel', (e) => { const d = e.deltaY * (e.deltaMode === 1 ? 16 : 1) * .0011; if (d > 0 && !revealed && tX >= WEL - .001) nudge(); auto = null; vel = 0; idle = 0; if (Math.abs(d) > .0005) dirU = Math.sign(d); tX = clamp(tX + d, 0, cap()); }, { passive: true });
@@ -705,7 +706,7 @@ addEventListener('resize', () => { resize(); if (!TEST) draw(); });
 let last = 0, cdT = 0;
 function tick(dt) {
   time += dt; const X0 = X;
-  if (auto) { const d = clamp(auto.want, 0, cap()) - tX, st = Math.sign(d) * Math.min(Math.abs(d), auto.v * dt); tX += st; if (Math.abs(auto.want - tX) < .0005) { tX = auto.want; auto = null; } }      // held at a scene that is still arriving, it waits and then goes on
+  if (auto && !drag) { const d = clamp(auto.want, 0, cap()) - tX, v = (auto.v || pace(tX, Math.sign(d) || 1)) * Math.min(1, .25 + (auto.t += dt) / .5) * clamp(Math.abs(auto.want - tX) / .09, .3, 1), st = Math.sign(d) * Math.min(Math.abs(d), v * dt); tX += st; if (Math.abs(auto.want - tX) < .0005) { tX = auto.want; auto = null; } }      // held at a scene that is still arriving, it waits and then goes on
   else if (!drag && Math.abs(vel) > .004) { tX = clamp(tX + vel * dt, 0, cap()); vel *= Math.pow(.03, dt); if (tX <= 0 || tX >= cap()) vel = 0; if (!RM && Math.abs(vel) <= pace(tX, dirU)) carry(); }      // a flick slows to the scene's own pace and carries on, instead of dying out halfway
   else if (!drag && !RM) { idle += dt; if (idle > .3) carry(); }          // let go and it carries on by itself to the next resting point
   X += (tX - X) * Math.min(1, dt * 14); if (Math.abs(tX - X) < .0002) X = tX;
