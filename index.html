@@ -86,25 +86,29 @@ body.waiting #wait{opacity:1;transform:translate(-50%,0)}
 body.ready #loader{opacity:0;visibility:hidden}
 #loader p{font:400 44px/1.2 "Rozha One",serif;color:var(--genda);text-align:center}
 #loader small{display:block;margin-top:10px;font:500 13px/1.4 "Schibsted Grotesk",sans-serif;color:var(--chandni);opacity:.8}
-/* wide screens: the picture stands in the middle at full height and the words take the left side */
-@media (min-aspect-ratio:5/6){
-  .scrim{height:100%;right:auto;width:44%;background:linear-gradient(to right,rgba(43,15,10,.9),rgba(43,15,10,.5) 62%,rgba(43,15,10,0))}
-  #copy{left:4vw;transform:none;width:30vw;bottom:16vh;text-align:left}
-  .hi{font-size:clamp(30px,3.9vw,64px)}
-  .hi.big{font-size:clamp(60px,8.4vw,150px)}
-  .hi.huge{font-size:clamp(70px,10vw,180px)}
-  .hi.sub{font-size:clamp(22px,2.8vw,46px)}
-  .hi.mid{font-size:clamp(26px,3.3vw,54px)}
-  .en{font-size:clamp(18px,1.9vw,30px);margin-left:0}
-  .en.names{font-size:clamp(22px,2.8vw,44px)}
-  .en.wide{font-size:clamp(18px,1.9vw,30px)}
-  .act{justify-content:flex-start}
+/* wide screens (a laptop, a monitor, a tablet on its side): the whole picture stands in the middle at full height, carried on to both sides as its own soft
+   out-of-focus continuation (the script draws that), and the words take the left wing. --wing is the width of one wing, set by the script. */
+@media (min-aspect-ratio:7/5){
+  .scrim{height:100%;right:auto;width:calc(var(--wing) + 7vw);background:linear-gradient(to right,rgba(43,15,10,.86),rgba(43,15,10,.6) 58%,rgba(43,15,10,0))}
+  #copy{left:4vw;transform:none;width:calc(var(--wing) - 6vw);bottom:17vh;text-align:left}
+  .hi{font-size:clamp(28px,calc(var(--wing)*.17),96px)}
+  .hi.big{font-size:clamp(46px,calc(var(--wing)*.25),150px)}
+  .hi.huge{font-size:clamp(52px,calc(var(--wing)*.3),180px)}
+  .hi.sub{font-size:clamp(22px,calc(var(--wing)*.115),64px)}
+  .hi.mid{font-size:clamp(26px,calc(var(--wing)*.14),80px)}
+  .en{font-size:clamp(17px,calc(var(--wing)*.062),34px);margin-left:0;max-width:19ch}
+  .en.names{font-size:clamp(22px,calc(var(--wing)*.09),50px);max-width:none}
+  .en.wide{font-size:clamp(17px,calc(var(--wing)*.058),32px);max-width:none}
+  .meta{font-size:clamp(14px,calc(var(--wing)*.036),19px)}
+  .act{justify-content:flex-start;font-size:clamp(13px,calc(var(--wing)*.031),16px)}
+  .sign{font-size:clamp(16px,calc(var(--wing)*.042),22px)}
   #welcome{bottom:12vh}
-  #welcome .act{justify-content:center}
+  #welcome .act{justify-content:center;font-size:13px}
   .arch b{font-size:clamp(17px,2.1vw,30px)}
-  #bar{left:4vw;right:auto;width:27vw;bottom:9vh}
+  #bar{left:4vw;right:auto;width:calc(var(--wing) - 8vw);bottom:9vh}
   #next{right:4vw;bottom:8vh}
   .top{padding:22px 4vw}
+  .mark{font-size:26px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -142,7 +146,7 @@ body.ready #loader{opacity:0;visibility:hidden}
     <p class="hi huge" lang="hi"><span class="w">हल्दी</span></p>
     <p class="en">Come in yellow. Leave more yellow.</p>
     <p class="meta"><b>Monday, 15 February 2027</b>, 11 AM onwards<br>Rooftop Twilight</p>
-    <p class="act"><i></i>Scroll slowly. The haldi moves with you.</p>
+    <p class="act"><i></i>Scroll and let go. The moment plays itself out.</p>
   </section>
   <section class="panel" data-at="6.2">
     <p class="hi" lang="hi"><span class="w">फिर</span> <span class="w">फूलों</span> <span class="w">की</span><br><span class="w">बरसात</span></p>
@@ -311,7 +315,7 @@ const CH = {
   p: { dir: 'phere/', p: 'a', seq: [25], g: [.12, .1, .97, .3], e: 1, n: 0, gc: [.8, .46, .13] },
 };
 const G0 = [0, 0, 1, 0];
-let X = 0, tX = 0, vel = 0, spd = 0, auto = null, time = 0, idle = 0, W = 1, H = 1, DPR = 1, r = 1, contain = false, drag = null, revealed = false, vcam = null, ocam = null;
+let X = 0, tX = 0, vel = 0, spd = 0, auto = null, dirU = 1, time = 0, idle = 0, W = 1, H = 1, DPR = 1, r = 1, contain = false, drag = null, revealed = false, vcam = null, ocam = null;
 const load = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u; });
 const SIMG = [], SPR = {}, FR = {}; for (const k in CH) FR[k] = CH[k].seq.map((n) => new Array(n).fill(null));
 const frameName = (ck, i, k) => CH[ck].dir + CH[ck].p[i] + String(k).padStart(2, '0') + '.webp';
@@ -332,10 +336,10 @@ const zAisle = (u) => Math.exp(lerp(0, Math.log(3.1), ss(0, .92, u)));
 const zrate = (f, u) => Math.abs(Math.log(f(u + .01)) - Math.log(f(u))) / .01;
 
 // ------------------------------------------------------------ drawing
-const cv = $('#gl'); let gl = null, prog = null, U = {}, stamp = 0; const TEX = [], BLS = [], BLF = { h: [], s: [], p: [], v: [], x: [] }, POOL = [];
+const cv = $('#gl'); let gl = null, prog = null, U = {}, stamp = 0; const TEX = [], BLS = [], MLS = [], BLF = { h: [], s: [], p: [], v: [], x: [] }, POOL = [];
 const VS = 'attribute vec2 p; varying vec2 s; void main(){ s=p*.5+.5; s.y=1.-s.y; gl_Position=vec4(p,0.,1.); }';
 const FS = `precision highp float; varying vec2 s;
-uniform sampler2D iA,iB,bA,vA,vB; uniform vec3 cA,cB,gc; uniform vec4 gA,gB; uniform vec2 ex,nt,ctr;
+uniform sampler2D iA,iB,wA,wB,mA,mB,vA,vB; uniform vec3 cA,cB,gc; uniform vec4 gA,gB; uniform vec2 ex,nt,ctr;
 uniform float mixv,r,contain,blur,cloud,time,mode,trT,tr,soft;
 float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y); }
@@ -349,17 +353,23 @@ vec3 grade(vec3 c,vec4 g,float e,float nn){                // one evening for ev
   c = mix(c,c*vec3(1.,.9,.78)+vec3(.035,.018,0.)*(1.-l),g.y);
   return c*e;
 }
-vec3 scene(sampler2D img,sampler2D vimg,vec3 c,vec4 g,float e,float nn,vec2 off){
+vec2 mir(vec2 u){ return vec2(1.-abs(mod(u.x,2.)-1.),clamp(u.y,0.,1.)); }      // past its side edges a picture carries on as its own mirror image
+vec3 scene(sampler2D img,sampler2D vimg,sampler2D wimg,sampler2D mimg,vec3 c,vec4 g,float e,float nn,vec2 off){
   vec2 span = contain>.5 ? vec2(r,1.) : (r>1. ? vec2(1.,1./r) : vec2(r,1.));
-  vec2 uv = c.yz+(s-.5)*span/c.x+off; vec3 col;
-  if(blur<.002) col = texture2D(img,clamp(uv,0.,1.)).rgb;
-  else { col = vec3(0.); for(int i=0;i<6;i++){ float k = 1.-blur*float(i)/5.; col += texture2D(img,clamp(c.yz+(uv-c.yz)*k,0.,1.)).rgb; } col /= 6.; }      // a little streaking toward the point we are moving at
-  if(soft>.002) col = mix(col,texture2D(vimg,clamp(uv,0.,1.)).rgb*1.05,soft*.74);      // a change of scene melts through a soft veil of the picture's own light
-  col = grade(col,g,e,nn);
-  if(contain>.5){
-    vec3 bg = texture2D(bA,vec2(.5,.42)+(s-.5)*vec2(1.,1./r)*.82).rgb; bg = bg*.5+vec3(.07,.03,.02);
-    col = mix(bg,col,smoothstep(0.,.03,uv.x)*smoothstep(1.,.97,uv.x));
+  vec2 uv = c.yz+(s-.5)*span/c.x+off, mu = mir(uv); vec3 col;
+  float d = contain>.5 ? max(max(-uv.x,uv.x-1.)+.03,0.) : 0.;      // wide screens: how far out toward a wing this point is, in picture widths; the softening starts just inside the picture's edge, so the join never shows
+  if(blur<.002) col = texture2D(img,mu).rgb;
+  else { col = vec3(0.); for(int i=0;i<6;i++){ float k = 1.-blur*float(i)/5.; col += texture2D(img,mir(c.yz+(uv-c.yz)*k)).rgb; } col /= 6.; }      // a little streaking toward the point we are moving at
+  if(d>0.){                                               // the wings of a wide screen: the same moment carried on to both sides, falling out of focus the further out it goes
+    float q = min(d*.07,.006);
+    col = (col+texture2D(img,mir(uv+vec2(q,0.))).rgb+texture2D(img,mir(uv-vec2(q,0.))).rgb+texture2D(img,mir(uv+vec2(0.,q*.56))).rgb+texture2D(img,mir(uv-vec2(0.,q*.56))).rgb)*.2;
+    vec2 hf = vec2(.5/48.,.5/86.);                         // three depths of focus: the picture itself, a half-soft copy, a very soft one
+    vec3 md = (texture2D(mimg,mir(uv+hf)).rgb+texture2D(mimg,mir(uv-hf)).rgb+texture2D(mimg,mir(uv+vec2(hf.x,-hf.y))).rgb+texture2D(mimg,mir(uv-vec2(hf.x,-hf.y))).rgb)*.25;
+    col = mix(mix(col,md,smoothstep(0.,.07,d)),texture2D(wimg,mu).rgb,smoothstep(.05,.24,d));
   }
+  if(soft>.002) col = mix(col,texture2D(vimg,mu).rgb*1.05,soft*.74);      // a change of scene melts through a soft veil of the picture's own light
+  col = grade(col,g,e,nn);
+  if(d>0.){ float dn = clamp((d-.03)/max((span.x/c.x-1.)*.5,.001),0.,1.); col *= (1.-.38*pow(dn,1.3))*mix(vec3(1.),vec3(1.,.94,.86),min(dn*1.2,1.)); }
   return col;
 }
 void main(){
@@ -372,8 +382,8 @@ void main(){
     float th = trT*1.4-.2; m = smoothstep(nn-.13,nn+.13,th); glow = exp(-pow((th-nn)/.11,2.))*tr*.62;
     off = (vec2(n(s*9.+time),n(s*9.+31.-time))-.5)*glow*.014;
   }
-  vec3 col = scene(iA,vA,cA,gA,ex.x,nt.x,off);
-  if(m>.002) col = mix(col,scene(iB,vB,cB,gB,ex.y,nt.y,off),m);
+  vec3 col = scene(iA,vA,wA,mA,cA,gA,ex.x,nt.x,off);
+  if(m>.002) col = mix(col,scene(iB,vB,wB,mB,cB,gB,ex.y,nt.y,off),m);
   col += gc*glow+vec3(.105,.07,.032)*soft;
   if(cloud>.002){                                         // the first seconds: out of sunlit cloud, which thins and slides past
     vec2 q = (s-.5)*vec2(1.7,2.7)/(1.+(1.-cloud)*1.6);
@@ -390,9 +400,9 @@ function initGL() {
   try { prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link'); } catch (e) { if (TEST) console.error(String(e)); gl = null; return false; }
   gl.useProgram(prog); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const a = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-  for (const n of ['iA', 'iB', 'bA', 'cA', 'cB', 'gc', 'gA', 'gB', 'ex', 'nt', 'ctr', 'mixv', 'r', 'contain', 'blur', 'cloud', 'time', 'mode', 'trT', 'tr', 'soft', 'vA', 'vB']) U[n] = gl.getUniformLocation(prog, n);
-  ['iA', 'iB', 'bA', 'vA', 'vB'].forEach((n, i) => gl.uniform1i(U[n], i));
-  for (let i = 0; i < 4; i++) POOL.push({ t: tex(null), key: '', used: 0 });
+  for (const n of ['iA', 'iB', 'wA', 'wB', 'mA', 'mB', 'cA', 'cB', 'gc', 'gA', 'gB', 'ex', 'nt', 'ctr', 'mixv', 'r', 'contain', 'blur', 'cloud', 'time', 'mode', 'trT', 'tr', 'soft', 'vA', 'vB']) U[n] = gl.getUniformLocation(prog, n);
+  ['iA', 'iB', 'wA', 'vA', 'vB', 'wB', 'mA', 'mB'].forEach((n, i) => gl.uniform1i(U[n], i));
+  for (let i = 0; i < 4; i++) POOL.push({ t: tex(null), w: tex(null), m: tex(null), key: '', wk: '', used: 0 });
   return true;
 }
 function tex(src) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); if (src) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([43, 15, 10])); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
@@ -402,21 +412,28 @@ function blurOf(im) {            // a small, very soft copy of a picture: the ba
   for (const [dx, dy] of [[3, 0], [-3, 0], [0, 3], [0, -3], [2, 2], [-2, -2], [2, -2], [-2, 2]]) x.drawImage(c, dx, dy);
   return c;
 }
+const WC = [[144, 256], [48, 86], [16, 28], [96, 170]].map(([w, h]) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; });
+function wingOf(im) {            // blurOf again, on canvases that are kept: wide screens make one of these for every frame they show, for the wings
+  let src = im; for (const c of WC) { const x = c.getContext('2d'); x.globalAlpha = 1; x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height); src = c; }
+  const x = WC[3].getContext('2d'); x.globalAlpha = .5; for (const [dx, dy] of [[3, 0], [-3, 0], [0, 3], [0, -3], [2, 2], [-2, -2], [2, -2], [-2, 2]]) x.drawImage(WC[3], dx, dy);
+  return WC[3];
+}
 function texFor(ck, f) {            // a small pool of textures for the chapters' frames: a frame is uploaded only when it is first needed
   const key = ck + f[0] + ':' + f[1]; let o = POOL.find((q) => q.key === key);
   if (!o) { o = POOL.reduce((a, b) => (a.used <= b.used ? a : b)); gl.bindTexture(gl.TEXTURE_2D, o.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, f[2]); o.key = key; }
-  o.used = ++stamp; return o.t;
+  if (contain && o.wk !== key) { gl.bindTexture(gl.TEXTURE_2D, o.w); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, wingOf(f[2])); gl.bindTexture(gl.TEXTURE_2D, o.m); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, WC[1]); o.wk = key; }      // only wide screens have wings
+  o.used = ++stamp; texFor.w = o.w; texFor.m = o.m; return o.t;
 }
 // keep the view inside the picture: the centre is held back from the edges by half of what is visible
-function cam([z, cx, cy]) { const zz = z * (contain ? clamp(r / 1.9, 1, 1.45) : 1), sx = (contain ? 1 : r > 1 ? 1 : r) / zz, sy = (contain || r <= 1 ? 1 : 1 / r) / zz; return [zz, contain ? cx : clamp(cx, sx / 2, 1 - sx / 2), sy >= 1 ? .5 : clamp(cy, sy / 2, 1 - sy / 2)]; }
-const still = (i, c) => ({ t: gl ? (TEX[i] || TEX[2] || TEX[0]) : null, c, g: G0, e: 1, n: 0, bg: BLS[i] || BLS[0], url: SIMG[i] ? STILL[i] : STILL[2], ver: i === 4, over: i === 6, sg: 's' + i });
-function frm(ck, seg, k, z) { const f = frameAt(ck, seg, k); if (!f) return null; return { t: gl ? texFor(ck, f) : null, c: [z, .5, .46], g: CH[ck].g, e: CH[ck].e, n: CH[ck].n, bg: BLF[ck][f[0]] || BLF[ck][0], url: frameName(ck, f[0], f[1]), sg: ck + f[0] }; }
+function cam([z, cx, cy]) { const zz = z, sx = (contain ? 1 : r > 1 ? 1 : r) / zz, sy = (contain || r <= 1 ? 1 : 1 / r) / zz; return [zz, contain ? cx : clamp(cx, sx / 2, 1 - sx / 2), sy >= 1 ? .5 : clamp(cy, sy / 2, 1 - sy / 2)]; }
+const still = (i, c) => ({ t: gl ? (TEX[i] || TEX[2] || TEX[0]) : null, mm: TEX[i] ? MLS[i] : TEX[2] ? MLS[2] : MLS[0], c, g: G0, e: 1, n: 0, bg: BLS[i] || BLS[0], url: SIMG[i] ? STILL[i] : STILL[2], ver: i === 4, over: i === 6, sg: 's' + i });
+function frm(ck, seg, k, z) { const f = frameAt(ck, seg, k); if (!f) return null; return { t: gl ? texFor(ck, f) : null, w: gl ? texFor.w : null, mm: gl ? texFor.m : null, c: [z, .5, .46], g: CH[ck].g, e: CH[ck].e, n: CH[ck].n, bg: BLF[ck][f[0]] || BLF[ck][0], url: frameName(ck, f[0], f[1]), sg: ck + f[0] }; }
 // the stills that now move. Each has a clip, scrubbed by the scroll like the chapters; the still itself stands in until its clip has arrived
 const LIVE = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 7: 6, 8: 7, 9: 8, 10: 9 };
 function liveAt(i, c, k) {          // frame k of still i's clip; a negative k counts back from the end
   const q = LIVE[i], n = CH.x.seq[q], s = still(i, c); if (!n) return s;
   const f = frameAt('x', q, k < 0 ? n + k : Math.min(k, n - 1)); if (!f) return s;
-  s.t = gl ? texFor('x', f) : null; s.url = frameName('x', f[0], f[1]); return s;
+  s.t = gl ? texFor('x', f) : null; if (gl) { s.w = texFor.w; s.mm = texFor.m; } s.url = frameName('x', f[0], f[1]); return s;
 }
 function play(o, i, c, u) {         // still i's clip at u, 0 to 1: two neighbouring frames, mixed
   const n = CH.x.seq[LIVE[i]]; if (!n) { o.A = o.B = still(i, c); o.m = 0; return; }
@@ -431,7 +448,7 @@ function chapter(ck, P, o) {       // inside a moment the first part scrubs its 
   }
 }
 const spanOf = () => (contain ? [r, 1] : r > 1 ? [1, 1 / r] : [r, 1]);
-const overZ = () => (contain ? 1.12 : clamp(Math.min(r, 1) * .5 / .385, 1, 1.45));      // as close as the overhead view can come and still hold the whole ring
+const overZ = () => (contain ? 1.12 * clamp(r / 1.9, 1, 1.45) : clamp(Math.min(r, 1) * .5 / .385, 1, 1.45));      // as close as the overhead view can come and still hold the whole ring
 function phere(x, o) {            // the mandap, the lift to the overhead view, seven rounds in one unbroken shot, the blessing
   const c = CH.p, n = c.seq[0], zb = overZ();
   if (x < R1) {
@@ -512,7 +529,7 @@ function draw() {
   ocam = o.A.over ? { c: cam(o.A.c), a: o.B.over ? 1 : 1 - o.m } : o.B.over ? { c: cam(o.B.c), a: o.m } : null;
   if (!gl) { const u = (o.m > .5 ? o.B : o.A).url; if (draw.fb !== u) { draw.fb = u; $('#fb').style.backgroundImage = `url(${u})`; } return; }
   const main = o.m > .5 ? o.B : o.A;
-  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, o.A.t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, o.B.t); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, main.bg || main.t); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, o.A.bg || o.A.t); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, o.B.bg || o.B.t);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, o.A.t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, o.B.t); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, o.A.w || o.A.bg || o.A.t); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, o.B.w || o.B.bg || o.B.t); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, o.A.mm || o.A.t); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, o.B.mm || o.B.t); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, o.A.bg || o.A.t); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, o.B.bg || o.B.t);
   gl.uniform3fv(U.cA, cam(o.A.c)); gl.uniform3fv(U.cB, cam(o.B.c)); gl.uniform4fv(U.gA, o.A.g); gl.uniform4fv(U.gB, o.B.g); gl.uniform2f(U.ex, o.A.e, o.B.e); gl.uniform2f(U.nt, o.A.n, o.B.n); gl.uniform2fv(U.ctr, o.ctr); gl.uniform3fv(U.gc, o.gc);
   gl.uniform1f(U.mixv, o.m); gl.uniform1f(U.mode, o.mode); gl.uniform1f(U.trT, o.trT); gl.uniform1f(U.tr, o.tr); gl.uniform1f(U.blur, o.blur); gl.uniform1f(U.cloud, o.cloud); gl.uniform1f(U.soft, o.soft);
   gl.uniform1f(U.r, r); gl.uniform1f(U.contain, contain ? 1 : 0); gl.uniform1f(U.time, time);
@@ -660,27 +677,36 @@ const GATES = [[KF * .5, () => segDone('x', 0)], [KF * 4.4, () => segDone('x', 1
 let gateI = 0;
 const loadCap = () => { while (gateI < GATES.length && GATES[gateI][1]()) gateI++; return gateI < GATES.length ? GATES[gateI][0] : XMAX; };
 const cap = () => (revealed ? loadCap() : Math.min(WEL, loadCap()));       // and the welcome has to be opened before the walk goes on
-function playTo(to, v) { auto = { want: clamp(to, 0, revealed ? XMAX : WEL), v }; vel = 0; }
+function playTo(to, v) { auto = { want: clamp(to, 0, revealed ? XMAX : WEL), v }; vel = 0; dirU = Math.sign(auto.want - tX) || dirU; }
+// let go anywhere between two resting points and the moment plays itself out to the next one, at its own pace: the walk never rests on a half-played scene or a half-made change
+const pace = (x, dir) => (dir < 0 ? .9 : x < FLY - .02 ? KF : x < WEL - .02 ? .3 : x >= R1 - .02 && x < XF - .02 ? .19 : .32);
+function carry() {
+  if (tX < FLY - .005) { if (tX > .01 || idle > 1.4) playTo(FLY, KF); return; }          // the flight always carries on to the doors
+  let near = STOPS[0]; for (const p of STOPS) if (Math.abs(p - tX) < Math.abs(near - tX)) near = p;
+  if (Math.abs(near - tX) < .012) { if (tX !== near) playTo(near, .3); return; }          // already as good as there: settle exactly
+  const t = dirU < 0 ? [...STOPS].reverse().find((p) => p < tX) : STOPS.find((p) => p > tX);
+  playTo(t === undefined ? (dirU < 0 ? 0 : XMAX) : t, pace(tX, dirU));
+}
 function step(dir) {
   if (dir > 0) { if (!revealed && tX >= WEL - .02) { nudge(); return; } const t = STOPS.find((s) => s > tX + .03); playTo(t === undefined ? XMAX : t, tX < FLY - .02 ? .9 : tX < WEL - .02 ? .3 : tX >= R1 - .02 && tX < XF - .02 ? .19 : .32); }
   else { const t = [...STOPS].reverse().find((s) => s < tX - .03); playTo(t === undefined ? 0 : t, .9); }
 }
-addEventListener('pointerdown', (e) => { if (e.target.closest('button') || e.target === foil) return; drag = { y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), moved: 0 }; auto = null; vel = 0; idle = 0; });
+addEventListener('pointerdown', (e) => { if (e.target.closest('button') || e.target === foil) return; drag = { y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), moved: 0, s: tX }; auto = null; vel = 0; idle = 0; });
 addEventListener('pointermove', (e) => { if (!drag) return; const now = performance.now(), dy = e.clientY - drag.y, d = -dy / (H * 1.1); drag.y = e.clientY; drag.moved += Math.abs(dy); if (d > 0 && !revealed && tX >= WEL - .001) nudge(); tX = clamp(tX + d, 0, cap()); const dt = Math.max(8, now - drag.t) / 1000; drag.t = now; vel = lerp(vel, d / dt, .5); idle = 0; });
-function release(e) { if (!drag) return; const d = drag; drag = null; if (RM) vel = 0; vel = clamp(vel, -1.6, 1.6); idle = 0; if (e && d.moved < 8 && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 10 && X > FLY + .3) { vel = 0; toss(e.clientX, e.clientY, 14); } }
+function release(e) { if (!drag) return; const d = drag; drag = null; if (RM) vel = 0; vel = clamp(vel, -1.6, 1.6); idle = 0; if (e && d.moved < 8 && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 10 && X > FLY + .3) { vel = 0; toss(e.clientX, e.clientY, 14); } else { const net = tX - d.s; dirU = Math.abs(vel) > .15 ? Math.sign(vel) : Math.abs(net) > .02 ? Math.sign(net) : dirU; } }
 addEventListener('pointerup', release); addEventListener('pointercancel', () => { drag = null; vel = 0; });
-addEventListener('wheel', (e) => { const d = e.deltaY * (e.deltaMode === 1 ? 16 : 1) * .0011; if (d > 0 && !revealed && tX >= WEL - .001) nudge(); auto = null; vel = 0; idle = 0; tX = clamp(tX + d, 0, cap()); }, { passive: true });
+addEventListener('wheel', (e) => { const d = e.deltaY * (e.deltaMode === 1 ? 16 : 1) * .0011; if (d > 0 && !revealed && tX >= WEL - .001) nudge(); auto = null; vel = 0; idle = 0; if (Math.abs(d) > .0005) dirU = Math.sign(d); tX = clamp(tX + d, 0, cap()); }, { passive: true });
 addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return; if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); idle = 0; step(1); } else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); idle = 0; step(-1); } });
 $('#next').addEventListener('click', (e) => { e.stopPropagation(); idle = 0; if (tX >= XMAX - .01) { X = tX = 0; playTo(FLY, KF); } else step(1); });
-function resize() { W = innerWidth; H = innerHeight; DPR = Math.min(devicePixelRatio || 1, TEST ? 1 : 2); r = (W / H) / IA; contain = r > 1.5; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); fx.width = Math.round(W * DPR); fx.height = Math.round(H * DPR); if (!revealed) paintFoil(); }
+function resize() { W = innerWidth; H = innerHeight; r = (W / H) / IA; contain = r > 1.5; DPR = Math.min(devicePixelRatio || 1, TEST ? 1 : contain ? 1.5 : 2); document.documentElement.style.setProperty('--wing', (contain ? Math.max(0, (W - H * IA) / 2) : 0).toFixed(1) + 'px'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); fx.width = Math.round(W * DPR); fx.height = Math.round(H * DPR); if (!revealed) paintFoil(); }
 addEventListener('resize', () => { resize(); if (!TEST) draw(); });
 
 let last = 0, cdT = 0;
 function tick(dt) {
   time += dt; const X0 = X;
   if (auto) { const d = clamp(auto.want, 0, cap()) - tX, st = Math.sign(d) * Math.min(Math.abs(d), auto.v * dt); tX += st; if (Math.abs(auto.want - tX) < .0005) { tX = auto.want; auto = null; } }      // held at a scene that is still arriving, it waits and then goes on
-  else if (!drag && Math.abs(vel) > .004) { tX = clamp(tX + vel * dt, 0, cap()); vel *= Math.pow(.03, dt); if (tX <= 0 || tX >= cap()) vel = 0; }
-  else if (!drag && !RM && tX < FLY - .005) { idle += dt; if (idle > 1.4) playTo(FLY, KF); }          // let go during the flight: it carries on to the doors
+  else if (!drag && Math.abs(vel) > .004) { tX = clamp(tX + vel * dt, 0, cap()); vel *= Math.pow(.03, dt); if (tX <= 0 || tX >= cap()) vel = 0; if (!RM && Math.abs(vel) <= pace(tX, dirU)) carry(); }      // a flick slows to the scene's own pace and carries on, instead of dying out halfway
+  else if (!drag && !RM) { idle += dt; if (idle > .3) carry(); }          // let go and it carries on by itself to the next resting point
   X += (tX - X) * Math.min(1, dt * 14); if (Math.abs(tX - X) < .0002) X = tX;
   spd += ((X - X0) / Math.max(dt, .001) - spd) * Math.min(1, dt * 7); if (Math.abs(spd) < .0005) spd = 0;
   cdT += dt; if (cdT > .5) { cdT = 0; countdown(); }
@@ -689,7 +715,7 @@ function tick(dt) {
 function frame(now) { const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; tick(dt); requestAnimationFrame(frame); }
 async function init() {
   if (!initGL()) document.body.classList.add('nogl');
-  const still1 = async (i) => { try { const im = await load(STILL[i]); SIMG[i] = im; if (gl) { TEX[i] = tex(im); BLS[i] = tex(blurOf(im)); } } catch (e) { SIMG[i] = false; } };
+  const still1 = async (i) => { try { const im = await load(STILL[i]); SIMG[i] = im; if (gl) { TEX[i] = tex(im); BLS[i] = tex(blurOf(im)); MLS[i] = tex(shrink(shrink(im, 144, 256), 48, 86)); } } catch (e) { SIMG[i] = false; } };
   await Promise.all([0, 1, 2].map(still1));
   if (!SIMG[0] || !SIMG[2]) { $('#loader small').textContent = 'The pictures did not load. Please reload the page.'; return; }
   if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise((ok) => setTimeout(ok, 2500))]);
