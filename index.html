@@ -334,7 +334,7 @@ const CH = {
 };
 const G0 = [0, 0, 1, 0];
 let X = 0, tX = 0, vel = 0, spd = 0, auto = null, dirU = 1, time = 0, idle = 0, W = 1, H = 1, DPR = 1, r = 1, contain = false, drag = null, revealed = false, vcam = null, ocam = null;
-const VQ = /\.vercel\.app$/.test(location.hostname) ? '?v=2' : '';      // on the hosted site every picture's address carries a version, and the host lets browsers keep versioned pictures for good (vercel.json). RAISE THE NUMBER whenever any picture file changes.
+const VQ = /\.vercel\.app$/.test(location.hostname) ? '?v=3' : '';      // on the hosted site every picture's address carries a version, and the host lets browsers keep versioned pictures for good (vercel.json). RAISE THE NUMBER whenever any picture file changes.
 const load = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(u)); i.src = u + VQ; });
 const SIMG = [], SPR = {}, FR = {}; for (const k in CH) FR[k] = CH[k].seq.map((n) => new Array(n).fill(null));
 const frameName = (ck, i, k) => CH[ck].dir + CH[ck].p[i] + String(k).padStart(2, '0') + '.webp';
