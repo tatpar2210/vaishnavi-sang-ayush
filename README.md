@@ -1,4 +1,4 @@
-# Vaishnavi & Ayush, wedding invitation
+# Ayush & Vaishnavi, wedding invitation
 
 An animated wedding invitation website. The visitor scrolls (or taps) through the
 palace: arrival, welcome, Haldi, Sangeet, the Phere, the Vidaai and a closing namaste.
